@@ -1,0 +1,1580 @@
+{{!
+// This file is part of Moodle - http://moodle.org/
+//
+// Moodle is free software: you can redistribute it and/or modify
+// it under the terms of the GNU General Public License as published by
+// the Free Software Foundation, either version 3 of the License, or
+// (at your option) any later version.
+//
+// Moodle is distributed in the hope that it will be useful,
+// but WITHOUT ANY WARRANTY; without even the implied warranty of
+// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+// GNU General Public License for more details.
+//
+// You should have received a copy of the GNU General Public License
+// along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+}}
+{{!
+    @template theme_vxg_boost/columns2
+
+    Admin time setting template.
+    Boost 2 column layout template.
+
+    Context variables required for this template:
+    * sitename - The name of the site
+    * output - The core renderer for the page
+    * bodyattributes - attributes for the body tag as a string of html attributes
+    * sidepreblocks - HTML for the blocks
+    * hasblocks - true if there are blocks on this page
+    * navdraweropen - true if the nav drawer should be open on page load
+    * regionmainsettingsmenu - HTML for the region main settings menu
+    * hasregionmainsettingsmenu - There is a region main settings menu on this page.
+
+    Example context (json):
+    {
+        "sitename": "Moodle",
+        "output": {
+            "doctype": "<!DOCTYPE html>",
+            "page_title": "Test page",
+            "favicon": "favicon.ico",
+            "main_content": "<h1>Headings make html validators happier</h1>"
+         },
+        "bodyattributes":"",
+        "sidepreblocks": "<h2>Blocks html goes here</h2>",
+        "hasblocks":true,
+        "navdraweropen":true,
+        "regionmainsettingsmenu": "",
+        "hasregionmainsettingsmenu": false
+    }
+}}
+{{> theme_vxg_boost/head }}
+
+<style>
+/* Hero Section Styles */
+@media only screen and (max-width: 768px) {
+    .hero-nav {
+        display: block !important;
+    }
+
+    .hero-logo img {
+        height: auto;
+        width: 100%;
+    }
+    .auth-buttons .subscribe-btn {
+        display: block!important;
+    }
+    .welcome-guys {
+        height: 20vh!important;
+        float: left;
+        padding-right: .25rem;
+    }
+    .subscription-section {
+        display: none!important;
+    }
+    .hero-right {
+        grid-template-columns: 1fr!important;
+        align-content: start!important;
+    }
+    .top-padding {
+        padding: 0 !important;
+    }
+    .hero-section {
+        height: fit-content!important;
+    }
+    .hero-content {
+        display: none!important;
+    }
+    .hero-content-mobile {
+        display: block!important;
+        margin: 0 1rem;
+    }
+    h1 {
+        margin-top: .5rem!important;
+        margin-bottom: 0!important;
+    }
+    .hero-description {
+        line-height: normal!important;
+        letter-spacing: normal!important;
+    }
+    .youtube-btn {
+        max-width: 100%!important;
+    }
+    .features-grid {
+        margin-bottom: 2rem !important;
+    }
+    .landing-page-title {
+        display: none!important;
+    }
+}
+.hero-content-mobile {
+    display: none
+}
+.auth-buttons .subscribe-btn {
+    display: none;
+}
+.hero-logo img {
+    height:130px;
+}
+.hero-section {
+    background-image: linear-gradient(0deg, #002d75 0%, #000000 100%);
+    height: 100vh;
+    position: relative;
+    overflow: hidden;
+    display: block;
+
+}
+
+.hero-section::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: radial-gradient(ellipse at center, rgba(0, 45, 117, 0.3) 0%, transparent 70%);
+    pointer-events: none;
+}
+
+.hero-header {
+    padding: 0;
+    position: relative;
+    z-index: 10;
+}
+
+.hero-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    /* max-width: 1400px; */
+    margin: 0 auto;
+    padding: 0 2rem;
+}
+
+
+
+.auth-buttons {
+    display: flex;
+    gap: 1rem;
+    margin-top: 1rem;
+}
+
+
+
+.auth-btn {
+    padding: 0.75rem 3rem;
+    border: 2px solid #ff3c78;
+    background: transparent;
+    color: #ff3c78;
+    text-decoration: none;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 1.4rem;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.auth-btn:hover {
+    background: rgba(255, 60, 120, 0.25);
+    color: #ff3c78;
+    transform: translateY(-2px);
+    box-shadow: 0px 0px 20px 2px #ff3c78,inset 0px 0px 20px 2px #000;
+    font-weight: bold;
+}
+
+.auth-btn.register {
+    border: 2px solid #00A8FF;
+    background: transparent;
+    color: #00A8FF;
+}
+
+.auth-btn.register:hover {
+    background: rgba(0, 168, 255, 0.25);
+    font-weight: bold;
+    box-shadow: 0px 0px 20px 2px #00A8FF,inset 0px 0px 20px 2px #000;
+
+}
+
+.hero-content {
+    height:80%;
+    display: flex;
+    align-items: top;
+    align-content: center;
+    /*grid-template-columns: 1fr 1fr;*/
+    /*gap: 4rem;*/
+    /* max-width: 1400px; */
+    margin: 0 auto;
+    padding: 2rem 2rem;
+    /*align-items: center;*/
+    position: relative;
+    z-index: 5;
+}
+.top-padding {
+    padding-top: 3rem;
+}
+.hero-left {
+    color: #fff;
+    max-width: 40vw;
+}
+
+.hero-title {
+    font-size: 3.5rem;
+    font-weight: 700;
+    line-height: 1.1;
+    margin-bottom: 2rem;
+    font-family: "Oswald-SemiBold", sans-serif;
+    color: #fff;
+}
+
+.hero-title .highlight {
+    color: #ff3c78;
+    text-shadow: 2px 2px #00A8FF ;
+
+}
+
+.hero-description {
+    font-size: 1.5rem;
+    line-height: 1.6;
+    margin-bottom: 2rem;
+    opacity: 1;
+    max-width: 90%;
+    font-family: "SourceSans3-ExtraLight", sans-serif;
+    color: #fff;
+    letter-spacing: 2px;
+}
+
+.hero-tagline {
+    font-size: 1.2rem;
+    font-weight: 600;
+    margin-top: 2rem;
+    opacity: 1;
+    font-family: "SourceSans3-ExtraLight", sans-serif;
+    color: #fff;
+}
+
+.subscription-section {
+    margin-top: 3rem;
+}
+
+.subscription-form {
+    display: flex;
+    gap: 1rem;
+    margin-top: 1rem;
+}
+
+.email-input {
+    flex: 1;
+    padding: 1rem 1.5rem;
+    border: none;
+    border-radius: 8px;
+    font-size: 1rem;
+    background: rgba(255,255,255,0.1);
+    color: #fff;
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255,255,255,0.2);
+    font-family: "SourceSans3-Regular", sans-serif;
+}
+
+.email-input::placeholder {
+    color: rgba(255,255,255,0.7);
+    font-family: "SourceSans3-Regular", sans-serif;
+}
+
+.email-input:focus {
+    outline: none;
+    border-color: #0055A3;
+    background: rgba(255,255,255,0.15);
+    box-shadow: 0 0 0 3px rgba(0, 85, 163, 0.1);
+}
+
+.subscribe-btn {
+    color: #fd4c78;
+    font-weight: bold;
+    text-transform: uppercase;
+    border-radius: 20px;
+    transition: all 0.3s ease;
+    padding: .5rem 4rem;
+    background-color: #fbe94e;
+    font-size: 3rem;
+    margin: auto;
+    font-family: "Nasalization", sans-serif;
+    text-align: center;
+    border: 1px solid #2d0c19;
+    text-shadow: 2px 2px #2d0c19 ;
+    display: block;
+}
+
+.subscribe-btn:hover, .subscribe-btn:focus  {
+    transform: translateY(-9px);
+    box-shadow: 1px -1px 20px 5px rgb(253, 76, 120),inset 0px 0px 10px 2px rgba(253, 76, 120, 0.41);
+    color: #fbe94e;
+    font-weight: bold;
+    background-color: #fd4c78;
+    border: 1px solid #2d0c19;
+
+
+
+}
+
+.hero-right {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+}
+
+.video-container {
+    background: rgba(255,255,255,0.1);
+    border-radius: 16px;
+    padding: 1rem;
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255,255,255,0.2);
+    aspect-ratio: 16/9;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 8px 32px rgba(0, 45, 117, 0.2);
+}
+
+.video-player {
+    width: 100%;
+    height: 100%;
+    background: #000;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.video-iframe {
+    width: 100%;
+    height: 100%;
+    border: none;
+    border-radius: 8px;
+    display: none;
+}
+
+.video-iframe.active {
+    display: block !important;
+}
+
+.video-placeholder {
+    width: 100%;
+    height: 100%;
+    background: url("/theme/vxg_boost/style/assets/images/LandingPasgeVideoThumbnail.jpg");
+    background-size: cover;
+    opacity: .3;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: absolute;
+    top: 0;
+    left: 0;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    z-index: 2;
+}
+
+.video-placeholder:hover {
+    background: url("/theme/vxg_boost/style/assets/images/LandingPasgeVideoThumbnail.jpg");
+    opacity: 1;
+    transition: all .5s;
+    background-size: cover;
+
+}
+
+.video-placeholder.hidden {
+    display: none;
+}
+
+.play-button {
+    width: 80px;
+    height: 80px;
+    background: #FF3C78;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border: none;
+    position: relative;
+    box-shadow: 0 4px 20px rgba(255, 60, 120, 0.3);
+}
+
+.play-button::before {
+    content: '';
+    width: 0;
+    height: 0;
+    border-left: 20px solid #fff;
+    border-top: 12px solid transparent;
+    border-bottom: 12px solid transparent;
+    margin-left: 4px;
+}
+
+.play-button:hover {
+    transform: scale(1.1);
+    box-shadow: 0 8px 30px rgba(255, 60, 120, 0.5);
+}
+
+.features-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+    align-content: baseline;
+    align-items: start;
+
+}
+
+.feature-card {
+    border-radius: 12px;
+    padding: 1rem;
+    text-align: center;
+    backdrop-filter: blur(10px);
+    transition: all 0.3s ease;
+    border: 3px solid #ff3c78;
+    background: rgba(255,255,255,0.15);
+    box-shadow: inset 0 0 0 0 #ff3c78;
+}
+
+.feature-card:hover {
+    transform: translateY(-4px);
+    background: rgba(255, 60, 120, 0.15);
+    box-shadow: 0px 0px 20px 2px #ff3c78,inset 0px 0px 20px 2px #000;
+}
+
+.feature-text {
+    color: #fff;
+    font-weight: 700;
+    font-size: 1.5rem;
+    line-height: 1.3;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    font-family: "Oswald-Regular", sans-serif;
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+    .hero-nav {
+        padding: 0 2rem;
+    }
+
+    .auth-buttons {
+        gap: 0.5rem;
+    }
+
+    .auth-btn {
+        padding: 0.5rem 1rem;
+        font-size: 0.8rem;
+    }
+
+    .hero-content {
+        grid-template-columns: 1fr;
+        gap: 3rem;
+        padding: 2rem 2rem;
+        text-align: center;
+    }
+
+    .hero-title {
+        font-size: 1rem!important;
+    }
+
+    .hero-description {
+        max-width: 100%;
+        font-size: 1.3rem;
+        letter-spacing: 2px;
+    }
+
+    .subscription-form {
+        flex-direction: column;
+    }
+
+    .features-grid {
+        grid-template-columns: 1fr;
+        gap: 0.75rem;
+    }
+
+    .feature-card {
+        padding: 1rem;
+    }
+
+    .feature-text {
+        font-size: 0.8rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .hero-nav {
+        padding: 0 1rem;
+    }
+
+    .hero-content {
+        padding: 2rem 1rem;
+    }
+
+    .hero-title {
+        font-size: 1.8rem!important;
+    }
+
+    .hero-description {
+        font-size: 1rem;
+        letter-spacing: 2px;
+    }
+
+    .auth-buttons {
+        flex-direction: column;
+        width: 100%;
+    }
+
+    .hero-tagline {
+        font-size: 1rem;
+    }
+}
+
+#page-content > div.hero-section > div > div.hero-left > div > a {
+
+}
+
+#page-content > div.hero-section > div > div.hero-left > h1 {
+
+    font-family: "Oswald-SemiBold", sans-serif;
+    font-size: 65px;
+    background: linear-gradient(2deg, #00A8FF 0%, #FFFFFF 100%);
+
+    background-clip: text;
+    text-fill-color: transparent;
+    padding-bottom: 20px;
+}
+
+
+/* Newsletter Section - Make it a flex container */
+#newsletter.newsletter-section {
+padding: 80px 40px 60px;
+background: #000a18;
+position: relative;
+border-bottom: 2px solid #fff;
+margin: 0 auto;
+display: flex;
+flex-wrap: wrap;
+align-items: center;
+gap: 50px;
+}
+/* Title wrapper - positioned absolutely at top */
+#newsletter.newsletter-section .section-title-wrapper {
+position: absolute;
+top: 20px;
+left: 40px;
+display: flex;
+align-items: center;
+gap: 20px;
+z-index: 10;
+width: auto;
+}
+#newsletter.newsletter-section .section-title-wrapper .tilted-text {
+font-family: "DelightSunset", sans-serif !important;
+font-size: 60px !important;
+color: #ff3c78 !important;
+transform: rotate(-15deg) !important;
+margin: 0 !important;
+position: relative !important;
+top: 0 !important;
+left: 0 !important;
+}
+#newsletter.newsletter-section .section-title-wrapper .section-title {
+font-family: "Oswald-SemiBold", sans-serif !important;
+font-size: 42px !important;
+background: linear-gradient(176deg, #00A8FF 0%, #FFFFFF 100%) !important;
+
+background-clip: text !important;
+margin: 0 !important;
+white-space: nowrap;
+}
+/* Image - Left side */
+#newsletter.newsletter-section .section-image {
+flex: 0 0 40% !important;
+order: 1;
+border-radius: 20px !important;
+overflow: hidden;
+box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3) !important;
+margin: 60px 0 0 0 !important;
+background: transparent !important;
+}
+#newsletter.newsletter-section .section-image img {
+width: 100% !important;
+        height: auto !important;
+    object-fit: contain !important;
+    border-radius: 17px !important;
+    transition: transform 0.3s ease;
+}
+#newsletter.newsletter-section .section-image:hover img {
+transform: scale(1.05);
+}
+/* Content - Right side */
+#newsletter.newsletter-section .landingpagecontent {
+flex: 1 !important;
+order: 2;
+padding: 60px 0 0 0 !important;
+color: #fff;
+min-width: 300px;
+}
+#newsletter.newsletter-section .landingpagecontent .title {
+font-size: 30px !important;
+font-family: "SourceSans3-Bold", sans-serif !important;
+color: #fff !important;
+margin-bottom: 24px !important;
+line-height: 1.3 !important;
+}
+#newsletter.newsletter-section .landingpagecontent .text {
+font-size: 20px !important;
+font-family: "SourceSans3-ExtraLight", sans-serif !important;
+color: #fff !important;
+line-height: 1.7 !important;
+opacity: 0.9 !important;
+margin: 0 !important;
+}
+/* Add subtle background effect */
+#newsletter.newsletter-section::before {
+content: '';
+position: absolute;
+top: 0;
+left: 0;
+right: 0;
+bottom: 0;
+background: radial-gradient(ellipse at 30% 50%, rgba(255, 60, 120, 0.1) 0%, transparent 60%);
+pointer-events: none;
+z-index: 1;
+}
+/* Ensure content is above background */
+#newsletter.newsletter-section > div {
+position: relative;
+z-index: 2;
+}
+/* Responsive Design */
+@media only screen and (max-width: 1024px) {
+#newsletter.newsletter-section {
+padding: 80px 20px 60px;
+gap: 40px;
+}
+#newsletter.newsletter-section .section-image {
+flex: 0 0 350px !important;
+}
+#newsletter.newsletter-section .section-image img {
+height: 250px !important;
+}
+#newsletter.newsletter-section .section-title-wrapper {
+left: 20px;
+gap: 15px;
+}
+#newsletter.newsletter-section .section-title-wrapper .tilted-text {
+font-size: 50px !important;
+}
+#newsletter.newsletter-section .section-title-wrapper .section-title {
+font-size: 36px !important;
+}
+}
+@media only screen and (max-width: 768px) {
+#newsletter.newsletter-section {
+flex-direction: column !important;
+padding: 40px 15px 30px !important;
+text-align: center;
+gap: 30px;
+}
+/* Reset order and make both full width */
+#newsletter.newsletter-section .section-image,
+#newsletter.newsletter-section .landingpagecontent {
+order: initial !important;
+flex: none !important;
+width: 100%;
+margin-top: 0 !important;
+padding-top: 0 !important;
+}
+#newsletter.newsletter-section .section-image {
+max-width: 350px;
+margin: 0 auto !important;
+}
+#newsletter.newsletter-section .section-image img {
+height: 220px !important;
+}
+#newsletter.newsletter-section .landingpagecontent .title {
+font-size: 22px !important;
+margin-bottom: 16px !important;
+}
+#newsletter.newsletter-section .landingpagecontent .text {
+font-size: 18px !important;
+}
+/* Title adjustments for mobile */
+#newsletter.newsletter-section .section-title-wrapper {
+position: relative !important;
+top: 0 !important;
+left: 0 !important;
+flex-direction: column;
+gap: 10px;
+margin-bottom: 30px;
+text-align: center;
+width: 100%;
+}
+#newsletter.newsletter-section .section-title-wrapper .tilted-text {
+font-size: 40px !important;
+transform: none !important;
+}
+#newsletter.newsletter-section .section-title-wrapper .section-title {
+font-size: 28px !important;
+}
+}
+@media only screen and (max-width: 480px) {
+#newsletter.newsletter-section .section-image {
+max-width: 300px;
+}
+#newsletter.newsletter-section .section-image img {
+height: 200px !important;
+}
+#newsletter.newsletter-section .landingpagecontent .title {
+font-size: 20px !important;
+}
+#newsletter.newsletter-section .landingpagecontent .text {
+font-size: 18px !important;
+}
+}
+
+#page-content > h1 {
+    font-size: 52px !important;
+    padding-top: 35px !important;
+    padding-bottom: 15px !important;
+}
+
+
+#virtual-courses.virtual-courses-section {
+padding: 80px 40px 60px;
+background: #000a18;
+position: relative;
+border-bottom: 2px solid #fff;
+
+margin: 0 auto;
+display: flex;
+flex-wrap: wrap;
+align-items: center;
+gap: 50px;
+}
+#virtual-courses.virtual-courses-section .section-title-wrapper {
+position: absolute;
+top: 20px;
+right: 40px;
+display: flex;
+align-items: center;
+gap: 20px;
+z-index: 10;
+width: auto;
+}
+#virtual-courses.virtual-courses-section .section-title-wrapper .tilted-text {
+font-family: "DelightSunset", sans-serif !important;
+font-size: 60px !important;
+color: #00A8FF !important;
+transform: rotate(15deg) !important;
+margin: 0 !important;
+position: relative !important;
+top: 0 !important;
+left: 0 !important;
+}
+#virtual-courses.virtual-courses-section .section-title-wrapper .section-title {
+font-family: "Oswald-SemiBold", sans-serif !important;
+font-size: 42px !important;
+background: linear-gradient(176deg, #00A8FF 0%, #FFFFFF 100%) !important;
+
+background-clip: text !important;
+margin: 0 !important;
+white-space: nowrap;
+}
+/* Content - LEFT side */
+#virtual-courses.virtual-courses-section .landingpagecontent {
+flex: 1 !important;
+order: 1;
+padding: 60px 0 0 0 !important;
+color: #fff;
+min-width: 300px;
+}
+/* Image - RIGHT side */
+#virtual-courses.virtual-courses-section .section-image {
+flex: 0 0 40% !important;
+order: 2;
+border-radius: 20px !important;
+overflow: hidden;
+box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3) !important;
+margin: 60px 0 0 0 !important;
+background: transparent !important;
+}
+#virtual-courses.virtual-courses-section .section-image img {
+width: 100% !important;
+height: auto !important;
+object-fit: contain !important;
+border-radius: 17px !important;
+transition: transform 0.3s ease;
+}
+#virtual-courses.virtual-courses-section .section-image:hover img {
+transform: scale(1.05);
+}
+#virtual-courses.virtual-courses-section .landingpagecontent .title {
+font-size: 30px !important;
+font-family: "SourceSans3-Bold", sans-serif !important;
+color: #fff !important;
+margin-bottom: 24px !important;
+line-height: 1.3 !important;
+}
+#virtual-courses.virtual-courses-section .landingpagecontent .text {
+font-size: 20px !important;
+font-family: "SourceSans3-ExtraLight", sans-serif !important;
+color: #fff !important;
+line-height: 1.7 !important;
+opacity: 0.9 !important;
+margin: 0 !important;
+}
+#virtual-courses.virtual-courses-section::before {
+content: '';
+position: absolute;
+top: 0;
+left: 0;
+right: 0;
+bottom: 0;
+background: radial-gradient(ellipse at 70% 50%, rgba(0, 168, 255, 0.1) 0%, transparent 60%);
+pointer-events: none;
+z-index: 1;
+}
+#virtual-courses.virtual-courses-section > div {
+position: relative;
+z-index: 2;
+}
+
+
+#trainings.trainings-section {
+padding: 80px 40px 60px;
+background: #000a18;
+position: relative;
+border-bottom: 2px solid #fff;
+
+margin: 0 auto;
+display: flex;
+flex-wrap: wrap;
+align-items: center;
+gap: 50px;
+}
+#trainings.trainings-section .section-title-wrapper {
+position: absolute;
+top: 20px;
+left: 40px;
+display: flex;
+align-items: center;
+gap: 20px;
+z-index: 10;
+width: auto;
+}
+#trainings.trainings-section .section-title-wrapper .tilted-text {
+font-family: "DelightSunset", sans-serif !important;
+font-size: 60px !important;
+color: #73DFFF !important;
+transform: rotate(-15deg) !important;
+margin: 0 !important;
+position: relative !important;
+top: 0 !important;
+left: 0 !important;
+}
+#trainings.trainings-section .section-title-wrapper .section-title {
+font-family: "Oswald-SemiBold", sans-serif !important;
+font-size: 42px !important;
+background: linear-gradient(176deg, #73DFFF 0%, #FFFFFF 100%) !important;
+
+background-clip: text !important;
+margin: 0 !important;
+white-space: nowrap;
+}
+/* Image - LEFT side */
+#trainings.trainings-section .section-image {
+flex: 0 0 40% !important;
+order: 1;
+border-radius: 20px !important;
+overflow: hidden;
+box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3) !important;
+margin: 60px 0 0 0 !important;
+background: transparent !important;
+}
+#trainings.trainings-section .section-image img {
+width: 100% !important;
+height: auto !important;
+object-fit: contain !important;
+border-radius: 17px !important;
+transition: transform 0.3s ease;
+}
+#trainings.trainings-section .section-image:hover img {
+transform: scale(1.05);
+}
+body.landing-page {
+    margin: 0;
+}
+/* Content - RIGHT side */
+#trainings.trainings-section .landingpagecontent {
+flex: 1 !important;
+order: 2;
+padding: 60px 0 0 0 !important;
+color: #fff;
+min-width: 300px;
+}
+#trainings.trainings-section .landingpagecontent .title {
+font-size: 30px !important;
+font-family: "SourceSans3-Bold", sans-serif !important;
+color: #fff !important;
+margin-bottom: 24px !important;
+line-height: 1.3 !important;
+}
+#trainings.trainings-section .landingpagecontent .text {
+font-size: 20px !important;
+font-family: "SourceSans3-ExtraLight", sans-serif !important;
+color: #fff !important;
+line-height: 1.7 !important;
+opacity: 0.9 !important;
+margin: 0 !important;
+}
+#trainings.trainings-section::before {
+content: '';
+position: absolute;
+top: 0;
+left: 0;
+right: 0;
+bottom: 0;
+background: radial-gradient(ellipse at 30% 50%, rgba(115, 223, 255, 0.1) 0%, transparent 60%);
+pointer-events: none;
+z-index: 1;
+}
+#trainings.trainings-section > div {
+position: relative;
+z-index: 2;
+}
+
+.ask-human-section {
+padding: 80px 40px 60px;
+background: #000a18;
+position: relative;
+border-bottom: 2px solid #fff;
+
+margin: 0 auto;
+display: flex;
+flex-wrap: wrap;
+align-items: center;
+gap: 50px;
+}
+.ask-human-section .section-title-wrapper {
+position: absolute;
+top: 20px;
+right: 40px;
+display: flex;
+align-items: center;
+gap: 20px;
+z-index: 10;
+width: auto;
+}
+.ask-human-section .section-title-wrapper .tilted-text {
+font-family: "DelightSunset", sans-serif !important;
+font-size: 60px !important;
+color: #ff3c78 !important;
+transform: rotate(15deg) !important;
+margin: 0 !important;
+position: relative !important;
+top: 0 !important;
+left: 0 !important;
+}
+.ask-human-section .section-title-wrapper .section-title {
+font-family: "Oswald-SemiBold", sans-serif !important;
+font-size: 42px !important;
+background: linear-gradient(176deg, #ff3c78 0%, #FFFFFF 100%) !important;
+
+background-clip: text !important;
+margin: 0 !important;
+white-space: nowrap;
+}
+/* Content - LEFT side */
+.ask-human-section .landingpagecontent {
+flex: 1 !important;
+order: 1;
+padding: 60px 0 0 0 !important;
+color: #fff;
+min-width: 300px;
+}
+/* Image - RIGHT side */
+.ask-human-section .section-image {
+flex: 0 0 40% !important;
+order: 2;
+border-radius: 20px !important;
+overflow: hidden;
+box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3) !important;
+margin: 60px 0 0 0 !important;
+background: transparent !important;
+}
+.ask-human-section .section-image img {
+width: 100% !important;
+height: auto !important;
+object-fit: contain !important;
+border-radius: 17px !important;
+transition: transform 0.3s ease;
+}
+.ask-human-section .section-image:hover img {
+transform: scale(1.05);
+}
+.ask-human-section .landingpagecontent .title {
+font-size: 28px !important;
+font-family: "SourceSans3-Bold", sans-serif !important;
+color: #fff !important;
+margin-bottom: 24px !important;
+line-height: 1.3 !important;
+}
+.ask-human-section .landingpagecontent .text {
+font-size: 20px !important;
+font-family: "SourceSans3-ExtraLight", sans-serif !important;
+color: #fff !important;
+line-height: 1.7 !important;
+opacity: 0.9 !important;
+margin: 0 !important;
+}
+.ask-human-section::before {
+content: '';
+position: absolute;
+top: 0;
+left: 0;
+right: 0;
+bottom: 0;
+background: radial-gradient(ellipse at 70% 50%, rgba(255, 60, 120, 0.1) 0%, transparent 60%);
+pointer-events: none;
+z-index: 1;
+}
+.ask-human-section > div {
+position: relative;
+z-index: 2;
+}
+
+@media only screen and (max-width: 1024px) {
+#virtual-courses.virtual-courses-section,
+#trainings.trainings-section,
+.ask-human-section {
+padding: 80px 20px 60px;
+gap: 40px;
+}
+#virtual-courses.virtual-courses-section .section-image,
+#trainings.trainings-section .section-image,
+.ask-human-section .section-image {
+flex: 0 0 350px !important;
+}
+#virtual-courses.virtual-courses-section .section-image img,
+#trainings.trainings-section .section-image img,
+.ask-human-section .section-image img {
+height: 250px !important;
+}
+#virtual-courses.virtual-courses-section .section-title-wrapper,
+#trainings.trainings-section .section-title-wrapper,
+.ask-human-section .section-title-wrapper {
+gap: 15px;
+}
+#virtual-courses.virtual-courses-section .section-title-wrapper {
+right: 20px;
+}
+#trainings.trainings-section .section-title-wrapper {
+left: 20px;
+}
+.ask-human-section .section-title-wrapper {
+right: 20px;
+}
+#virtual-courses.virtual-courses-section .section-title-wrapper .tilted-text,
+#trainings.trainings-section .section-title-wrapper .tilted-text,
+.ask-human-section .section-title-wrapper .tilted-text {
+font-size: 50px !important;
+}
+#virtual-courses.virtual-courses-section .section-title-wrapper .section-title,
+#trainings.trainings-section .section-title-wrapper .section-title,
+.ask-human-section .section-title-wrapper .section-title {
+font-size: 36px !important;
+}
+}
+@media only screen and (max-width: 768px) {
+#virtual-courses.virtual-courses-section,
+#trainings.trainings-section,
+.ask-human-section {
+flex-direction: column !important;
+padding: 40px 15px 30px !important;
+text-align: center;
+gap: 30px;
+}
+/* Reset order and make both full width */
+#virtual-courses.virtual-courses-section .section-image,
+#virtual-courses.virtual-courses-section .landingpagecontent,
+#trainings.trainings-section .section-image,
+#trainings.trainings-section .landingpagecontent,
+.ask-human-section .section-image,
+.ask-human-section .landingpagecontent {
+order: initial !important;
+flex: none !important;
+width: 100%;
+margin-top: 0 !important;
+padding-top: 0 !important;
+}
+#virtual-courses.virtual-courses-section .section-image,
+#trainings.trainings-section .section-image,
+.ask-human-section .section-image {
+max-width: 350px;
+margin: 0 auto !important;
+}
+#virtual-courses.virtual-courses-section .section-image img,
+#trainings.trainings-section .section-image img,
+.ask-human-section .section-image img {
+height: 220px !important;
+}
+#virtual-courses.virtual-courses-section .landingpagecontent .title,
+#trainings.trainings-section .landingpagecontent .title,
+.ask-human-section .landingpagecontent .title {
+font-size: 22px !important;
+margin-bottom: 16px !important;
+}
+#virtual-courses.virtual-courses-section .landingpagecontent .text,
+#trainings.trainings-section .landingpagecontent .text,
+.ask-human-section .landingpagecontent .text {
+font-size: 20px !important;
+}
+/* Title adjustments for mobile */
+#virtual-courses.virtual-courses-section .section-title-wrapper,
+#trainings.trainings-section .section-title-wrapper,
+.ask-human-section .section-title-wrapper {
+position: relative !important;
+top: 0 !important;
+left: 0 !important;
+right: auto !important;
+flex-direction: column;
+gap: 10px;
+margin-bottom: 30px;
+text-align: center;
+width: 100%;
+}
+#virtual-courses.virtual-courses-section .section-title-wrapper .tilted-text,
+#trainings.trainings-section .section-title-wrapper .tilted-text,
+.ask-human-section .section-title-wrapper .tilted-text {
+font-size: 40px !important;
+transform: none !important;
+}
+#virtual-courses.virtual-courses-section .section-title-wrapper .section-title,
+#trainings.trainings-section .section-title-wrapper .section-title,
+.ask-human-section .section-title-wrapper .section-title {
+font-size: 28px !important;
+}
+}
+@media only screen and (max-width: 480px) {
+#virtual-courses.virtual-courses-section .section-image,
+#trainings.trainings-section .section-image,
+.ask-human-section .section-image {
+max-width: 300px;
+}
+#virtual-courses.virtual-courses-section .section-image img,
+#trainings.trainings-section .section-image img,
+.ask-human-section .section-image img {
+height: 200px !important;
+}
+#virtual-courses.virtual-courses-section .landingpagecontent .title,
+#trainings.trainings-section .landingpagecontent .title,
+.ask-human-section .landingpagecontent .title {
+font-size: 20px !important;
+}
+#virtual-courses.virtual-courses-section .landingpagecontent .text,
+#trainings.trainings-section .landingpagecontent .text,
+.ask-human-section .landingpagecontent .text {
+font-size: 20px !important;
+}
+}
+
+#virtual-courses.virtual-courses-section .section-title-wrapper {
+    left: 50px;
+    margin-top: 35px;
+}
+
+
+.ask-human-section .section-title-wrapper {
+        left: 50px;
+        margin-top: 15px;
+}
+@media (min-width: 1200px) {
+#page-content > div.hero-section > div > div.hero-left > h3 {
+    font-size: 30px;
+}
+}
+.go-pro-section {
+    max-width: 950px;
+}
+
+    .welcome-guys {
+        height: 70vh;
+        width: auto;
+    }
+
+    .youtube-btn svg {
+        max-height: 5vh;
+        fill: #ffffff;
+    }
+    .youtube-btn {
+        transform: translateY(-9px);
+        padding: .5rem 1rem;
+        border-radius: 20px;
+        font-size: 2rem;
+        background: #FF0000;
+        color: #ffffff;
+        font-weight: bold;
+        font-family: "Oswald-SemiBold", sans-serif !important;
+        text-align: center;
+        display: flex;
+        align-items: center;
+        max-width: 33.3%;
+        justify-content: space-evenly;
+        white-space: nowrap;
+
+    }
+    .youtube-btn:hover, .youtube-btn:focus {
+        box-shadow: 1px -1px 20px 5px rgb(253, 76, 120),inset 0px 0px 10px 2px rgba(253, 76, 120, 0.41);
+        color: #fbe94e;
+        font-weight: bold;
+        background-color: #fd4c78;
+    }
+    .youtube-btn:hover svg, .youtube-btn:focus svg  {
+        fill: #fbe94e;
+    }
+
+
+</style>
+
+<body {{{ bodyattributes }}} >
+<div id="page-content">   
+ {{{ output.standard_top_of_body_html }}}
+ 
+    <!-- Hero Section -->
+    <div class="hero-section">
+        <header class="hero-header">
+            <nav class="hero-nav">
+                <div class="hero-logo" style="margin-top: 15px;">
+                    <a href="{{{ config.wwwroot }}}" class="navbar-brand">
+                        {{# output.should_display_navbar_logo }}
+                            <img src="{{{config.wwwroot}}}/theme/vxg_boost/style/assets/images/Logo-ASI.png" alt="{{sitename}}">
+                        {{/ output.should_display_navbar_logo }}
+                        {{^ output.should_display_navbar_logo }}
+                            <img src="{{{config.wwwroot}}}/theme/vxg_boost/style/assets/images/Logo-ASI.png" alt="{{sitename}}">
+                        {{/ output.should_display_navbar_logo }}
+                    </a>
+                </div>
+                <div class="auth-buttons">
+                    <a href="{{{ config.wwwroot }}}/login/index.php" class="auth-btn login">Login</a>
+                    <a href="{{{ config.wwwroot }}}/local/user/register.php" class="auth-btn register">Sign Up</a>
+                    <a href="/local/pages/contact-us.php" class="subscribe-btn" style="text-decoration: none;">GO PRO</a>
+
+                </div>
+            </nav>
+        </header>
+<div class="hero-content-mobile">
+    <h1 class="hero-title">
+        Learn Government Contracting. The <span class="highlight">NON-Boring</span> Way
+    </h1>
+
+    <h3 style="padding-bottom: 10px;">Welcome to the premier workforce development platform for government acquisition professionals.</h3>
+    <img class="welcome-guys" src="{{{config.wwwroot}}}/theme/vxg_boost/style/assets/images/landing-guys.png" alt="Welcome to the site">
+
+    <p class="hero-description">
+        ASI Education PRO is where federal and industry acquisition professionals come to master modern procurement, connect with peers, and actually enjoy their careers. Whether you're a seasoned CO navigating complex digital services acquisitions or a new contracting professional building foundational skills, our platform combines expert training, daily insights, and a thriving community of practice.
+    </p>
+    <h3>
+        Why Choose ASI Education Pro?
+    </h3>
+    <div class="features-grid">
+        <div class="feature-card">
+            <a href="#newsletter"><div class="feature-text">Daily Newsletter</div></a>
+        </div>
+        <div class="feature-card">
+            <a href="#virtual-courses"><div class="feature-text">Non-Boring Virtual Training</div></a>
+        </div>
+        <div class="feature-card">
+            <a href="#trainings"><div class="feature-text">Live Training Sessions</div></a>
+        </div>
+        <div class="feature-card">
+            <a href="#ask-human"><div class="feature-text">Ask a Human Q&A</div></a>
+        </div>
+    </div>
+    <a href="https://youtu.be/Gw62hyCcaSE?si=xfxG8mQdncze1DG7" target="_blank" class="youtube-btn">
+        <svg  xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640"><!--!Font Awesome Free v7.0.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2025 Fonticons, Inc.--><path d="M581.7 188.1C575.5 164.4 556.9 145.8 533.4 139.5C490.9 128 320.1 128 320.1 128C320.1 128 149.3 128 106.7 139.5C83.2 145.8 64.7 164.4 58.4 188.1C47 231 47 320.4 47 320.4C47 320.4 47 409.8 58.4 452.7C64.7 476.3 83.2 494.2 106.7 500.5C149.3 512 320.1 512 320.1 512C320.1 512 490.9 512 533.5 500.5C557 494.2 575.5 476.3 581.8 452.7C593.2 409.8 593.2 320.4 593.2 320.4C593.2 320.4 593.2 231 581.8 188.1zM264.2 401.6L264.2 239.2L406.9 320.4L264.2 401.6z"/></svg>
+        <span>See Us in Action!</span>
+    </a>
+
+</div>
+        <div class="hero-content">
+            <div class="hero-left">
+                <h1 class="hero-title top-padding">
+                    Learn Government<br>
+                    Contracting.<br>
+                    The <span class="highlight">NON-Boring</span> Way
+                </h1>
+
+                <h3 style="padding-bottom: 10px;">Welcome to the premier workforce development platform for government acquisition professionals.</h3>
+
+                <p class="hero-description">
+                    ASI Education PRO is where federal and industry acquisition professionals come to master modern procurement, connect with peers, and actually enjoy their careers. Whether you're a seasoned CO navigating complex digital services acquisitions or a new contracting professional building foundational skills, our platform combines expert training, daily insights, and a thriving community of practice.
+                </p>
+
+               
+
+                <a href="https://youtu.be/Gw62hyCcaSE?si=xfxG8mQdncze1DG7" target="_blank" class="youtube-btn">
+                    <svg  xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640"><!--!Font Awesome Free v7.0.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2025 Fonticons, Inc.--><path d="M581.7 188.1C575.5 164.4 556.9 145.8 533.4 139.5C490.9 128 320.1 128 320.1 128C320.1 128 149.3 128 106.7 139.5C83.2 145.8 64.7 164.4 58.4 188.1C47 231 47 320.4 47 320.4C47 320.4 47 409.8 58.4 452.7C64.7 476.3 83.2 494.2 106.7 500.5C149.3 512 320.1 512 320.1 512C320.1 512 490.9 512 533.5 500.5C557 494.2 575.5 476.3 581.8 452.7C593.2 409.8 593.2 320.4 593.2 320.4C593.2 320.4 593.2 231 581.8 188.1zM264.2 401.6L264.2 239.2L406.9 320.4L264.2 401.6z"/></svg>
+                    <span>See Us in Action!</span>
+                </a>
+
+
+
+            </div>
+
+            <div class="hero-right">
+                <div class="hero-mid">
+                    <img class="welcome-guys" src="{{{config.wwwroot}}}/theme/vxg_boost/style/assets/images/landing-guys.png" alt="Welcome to the site">
+                    <div class="subscription-section">
+                        <a href="/local/pages/contact-us.php" class="subscribe-btn" style="text-decoration: none;">GO PRO</a>
+                    </div>
+                </div>
+                <div class="features-grid top-padding">
+                    <div class="feature-card">
+                        <a href="#newsletter"><div class="feature-text">Daily<br>Newsletter</div></a>
+                    </div>
+                    <div class="feature-card">
+                        <a href="#virtual-courses"><div class="feature-text">Non-Boring<br>Virtual Training</div></a>
+                    </div>
+                    <div class="feature-card">
+                        <a href="#trainings"><div class="feature-text">Live Training<br>Sessions</div></a>
+                    </div>
+                    <div class="feature-card">
+                        <a href="#ask-human"><div class="feature-text">Ask a Human<br>Q&A</div></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <h1 class="landing-page-title">
+        Why Choose ASI Education Pro?
+    </h1>
+        <section id="newsletter" class="newsletter-section">
+        <div class="section-title-wrapper">
+            <h3 class="tilted-text">
+                Daily
+            </h3>
+            <h2 class="section-title">
+                NEWSLETTER
+            </h2>
+        </div>
+        <div class="section-image">
+            <img src="{{{config.wwwroot}}}/theme/vxg_boost/style/assets/images/landingPage/Newsletter.png" alt="Newsletter" title="Newsletter" />
+        </div>
+        <div class="landingpagecontent">
+            <h4 class="title">
+                Fuel Your Morning, Master Your Mission: Government Contracting News that Inspires
+            </h4>
+            <p class="text">
+                Picture this: you wake up each morning, coffee in hand, trying to start your day but already dreading
+                the mindless tasks and remote meetings ahead.t You need a pick-me-up. Our newsletter is anything but
+                junk mail—it's a beacon of light in your routine. Each issue is crafted with two goals in mind: to
+                reignite your motivation for this valuable job and to keep you informed on the dynamic, ever-changing
+                world of government contracting.
+            </p>
+        </div>
+    </section>
+</div>
+    <!-- Virtual Courses Section  -->
+    <section id="virtual-courses" class="virtual-courses-section">
+        <div class="section-title-wrapper">
+            <h3 class="tilted-text">
+                Non -Boring
+            </h3>
+            <h2 class="section-title">
+                VIRTUAL COURSES
+            </h2>
+        </div>
+        <div class="section-image">
+            <img src="{{{config.wwwroot}}}/theme/vxg_boost/style/assets/images/landingPage/Virtual-Courses.png" alt="Virtual Courses" title="Virtual Courses" />
+        </div>
+        <div class="landingpagecontent">
+            <h4 class="title">
+                From Mundane to Marvelous: Discover Contract Training That Captivates
+            </h4>
+            <p class="text">
+                Tired of mundane t, Zoom recordings awkwardly angled up the instructor's nose, distant conference
+                panels, and dull contract trainings? We find that the best way to learn is to do none of those things.
+                Turn those tears of sadness to tears of joy. The Federal Acquisition Regulation and its companion rules
+                are, in fact, fascinating. We aim to pierce through the mundane and reveal the marvelous. Our training
+                includes engaging videos and practical learning objectives—without skimping on substance. We dive into
+                the nuances of rules and regulations, all to cultivate a new generation of contracting professionals who
+                actually pay attention in training.
+            </p>
+        </div>
+    </section>
+
+    <!-- Trainings Section  -->
+    <section class="trainings-section" id="trainings">
+        <div class="section-title-wrapper">
+            <h3 class="tilted-text">Live</h3>
+            <h2 class="section-title">
+                TRAININGS
+            </h2>
+        </div>
+        <div class="section-image">
+            <img src="{{{config.wwwroot}}}/theme/vxg_boost/style/assets/images/landingPage/Live-Trainings.png" alt="Live Trainings" title="Live Trainings" />
+        </div>
+        <div class="landingpagecontent">
+            <h4 class="title">
+                Live Learning: Real Experts, Real-Time Skills, Replay Anytime.
+            </h4>
+            <p class="text">
+                Like seeing your favorite band in concert, sometimes watching live is just better. Pro Subscribers can
+                join and engage
+                in live sessions with our ASI Education Team and top experts in federal acquisition. These live training
+                sessions offer
+                real-time interaction and feedback, creating an engaging, personalized learning experience. This dynamic
+                format helps Pro
+                Subscribers stay focused and build practical skills with guidance from seasoned professionals. And if
+                you miss a live session,
+                don't worry—we'll record everything, so you can catch the "greatest hits" anytime.
+            </p>
+        </div>
+    </section>
+
+    <!-- Ask a Human Section  -->
+    <section class="ask-human-section" id="ask-human">
+        <div class="section-title-wrapper">
+            <h3 class="tilted-text">Q+A</h3>
+            <h2 class="section-title">
+                ASK A HUMAN
+            </h2>
+        </div>
+        <div class="section-image">
+            <img src="{{{config.wwwroot}}}/theme/vxg_boost/style/assets/images/landingPage/Q-A.png" alt="Q & A Image" title="Q & A Image" />
+        </div>
+        <div class="landingpagecontent">
+            <h4 class="title">
+                Ask the Human: Contracting Answers with Heart (and Humor)!
+            </h4>
+            <p class="text">
+                Need to know the difference between a BOA and a BPA? Have questions about the nuances of commercial
+                clauses?
+                Or maybe you just need a shoulder to cry on? Our "Ask the Human" Q&A feature is personalized learning at
+                its finest.
+                Bring us your most specific questions about federal contracting, and we'll bring the expertise…and the
+                tissues.
+                We're here to listen and help.
+            </p>
+        </div>
+    </section>
+
+    <!-- Go Pro Section -->
+    <section class="go-pro-section">
+        <div class="section-title-wrapper">
+            <h3 class="tilted-text">Rediscover</h3>
+            <h2 class="section-title">
+                THE JOY OF GOVERNMENT CONTRACTING
+            </h2>
+        </div>
+        <p class="text">
+            With ASI Education PRO, you'll stay motivated, master modern procurement,
+            and enjoy engaging, practical training tailored to you. Subscribe now to
+            fuel your mission with confidence, expertise, and a little humor along the way!
+        </p>
+        <p class="sub-title">
+            CLICK BELOW TO START YOUR JOURNEY
+        </p>
+        <div class="button-wrapper">
+           <a href="{{{config.wwwroot}}}/local/pages/contact-us.php"> <button class="subscribe-btn">
+                GO PRO
+            </button></a>
+        </div>
+    </section>
+
+   <section id="region-main" {{#hasblocks}}class="has-blocks mb-3"{{/hasblocks}} style="display:none">
+
+                    {{#hasregionmainsettingsmenu}}
+                        <div class="region_main_settings_menu_proxy"></div>
+                    {{/hasregionmainsettingsmenu}}
+                       <!-- Hero Banner Section -->
+ 
+                    {{{ output.course_content_header }}}
+                    {{{ output.main_content }}}
+                    {{{ output.activity_navigation }}}
+                    {{{ output.course_content_footer }}}
+
+                </section>
+                {{#hasblocks}}
+                <section data-region="blocks-column" class="d-print-none">
+                    {{{ sidepreblocks }}}
+                </section>
+                {{/hasblocks}}
+</section>
+
+
+   {{> theme_vxg_boost/partials/footer }}
+           <!-- Video Model -->
+    <div class="modal fade" id="video-button" data-bs-backdrop="true" data-bs-keyboard="false" tabindex="-1"
+        aria-labelledby="staticBackdropLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered  modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title font-bold" id="staticBackdropLabel">See How It Works</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                 {{#videolink}}    <iframe width="100%" height="420px" style="width:100%"
+                        src="{{{videolink }}}" title="YouTube video player"
+                        frameborder="0"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                        referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                    </iframe>{{/videolink}} 
+                </div>
+            </div>
+        </div>
+    </div>
+
+{{#js}}
+M.util.js_pending('theme_boost/loader');
+require(['theme_boost/loader', 'theme_boost/drawer'], function(Loader, Drawer) {
+    Drawer.init();
+    M.util.js_complete('theme_boost/loader');
+});
+{{/js}}
+
+<script>
+// Simple video player - inline script for better compatibility
+(function() {
+    function setupVideoPlayer() {
+        const playButton = document.getElementById('video-play-btn');
+        const iframe = document.querySelector('.hero-section .video-iframe');
+        
+        if (playButton && iframe) {
+            playButton.onclick = function() {
+                const videoSrc = iframe.getAttribute('data-src');
+                if (videoSrc) {
+                    // Add autoplay parameter
+                    const separator = videoSrc.includes('?') ? '&' : '?';
+                    iframe.src = videoSrc + separator + 'autoplay=1';
+                    
+                    // Hide placeholder and show video
+                    playButton.style.display = 'none';
+                    iframe.style.display = 'block';
+                }
+            };
+        }
+    }
+    
+    // Try multiple ways to ensure the script runs
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', setupVideoPlayer);
+    } else {
+        setupVideoPlayer();
+    }
+    
+    // Additional fallback
+    setTimeout(setupVideoPlayer, 1000);
+})();
+</script>
+</html>
+</body>

@@ -1,0 +1,99 @@
+    <div class="container-fluid auth-main-fluid">
+    <div class="container position-relative">
+        <a href="{{{config.wwwroot}}}" class="back-btn btn d-flex align-items-center justify-content-center rounded-circle p-0">
+            <img src="../theme/vxg_boost/style/assets/icons/prev_arrow.svg" alt="" class="img-fluid">
+        </a>
+        <div class="row">
+            <div class="col-12 col-sm-10 col-md-6 col-lg-4 col-xl-4 mx-auto auth-main-card">
+                <div class="row">
+                    <div class="col-12">
+                  
+                             <a href="{{{ config.wwwroot }}}" class="navbar-brand custom-logo-auth aabtn {{# output.should_display_navbar_logo }}has-logo{{/ output.should_display_navbar_logo }}
+            {{^ output.should_display_navbar_logo }}
+                d-none d-sm-inline
+            {{/ output.should_display_navbar_logo }}
+                ">
+            {{# output.should_display_navbar_logo }}
+                <span class="logo d-sm-inline">
+                    <img src="{{{config.wwwroot}}}/theme/vxg_boost/style/assets/images/ASI-Education-Pro-Favicon.png" alt="{{sitename}}">
+                </span>
+            {{/ output.should_display_navbar_logo }}
+           
+        </a>
+          
+                        <h1>Welcome!</h1>
+                        <h6>Sign in to your account</h6>
+                     
+                            <form class="login-form common-form" action="{{loginurl}}" method="post" id="myForm">
+                                <input id="anchor" type="hidden" name="anchor" value="">
+                                <script>document.getElementById('anchor').value = location.hash;</script>
+                                <input type="hidden" name="logintoken" value="{{logintoken}}">
+                                <div class="login-form-username mb-3 col-12 form-group">
+                        
+                                    <input type="text" name="username" id="email_input1" {{!
+                                        !}}class="form-control form-control-lg" {{!
+                                        !}}value="{{username}}" {{!
+                                        !}}placeholder="{{#cleanstr}}usernameemail{{/cleanstr}}" {{!
+                                        !}}autocomplete="username" aria-label="required">
+                                        <div class="common-icon-auth-left">
+                                        <img src="{{{config.wwwroot}}}/theme/vxg_boost/style/assets/icons/mail.svg" alt="" class="img-fluid primary-icon mail-icon">
+                                        <img src="{{{config.wwwroot}}}/theme/vxg_boost/style/assets/icons/mail-icon-gray.svg" alt="" class="img-fluid gray-icon mail-icon">
+                                    </div>
+                                      <span id="emailError" class="error-message"></span>
+                                </div>
+                                <div class="login-form-password mb-3 col-12 form-group">
+                                
+                                    <input type="password" name="password" id="password" value="" {{!
+                                        !}}class="form-control form-control-lg" {{!
+                                        !}}placeholder="{{#cleanstr}}password{{/cleanstr}}" {{!
+                                        !}}autocomplete="current-password" aria-label="required">
+                                        <div class="common-icon-auth-left">
+                                        <img src="{{{config.wwwroot}}}/theme/vxg_boost/style/assets/icons/lock.svg" alt="" class="img-fluid primary-icon">
+                                        <img src="{{{config.wwwroot}}}/theme/vxg_boost/style/assets/icons/lock-icon-gray.svg" alt="" class="img-fluid gray-icon">
+                                    </div>
+                                    <div class="common-icon-auth-right togglePassword">
+                                       <img id="eyeShow" src="{{{config.wwwroot}}}/theme/vxg_boost/style/assets/icons/eye.svg" alt="Show" class=" d-none img-fluid primary-icon eye-icon show"/>
+                                        <img id="eyeShowGray" src="{{{config.wwwroot}}}/theme/vxg_boost/style/assets/icons/eye-icon-gray.svg"alt="Show Gray" class=" d-none img-fluid gray-icon show"/>
+                                         <img id="eyeHide" src="{{{config.wwwroot}}}/theme/vxg_boost/style/assets/icons/eye_off.svg" alt="Hide" class="img-fluid primary-icon eye-icon"/>
+                                        <img id="eyeHideGray" src="{{{config.wwwroot}}}/theme/vxg_boost/style/assets/icons/eye-hide-icon-gray.svg" alt="Hide Gray"
+                                             class="img-fluid gray-icon"/>
+                                    </div>
+                                    {{#message_output}}    <span id="emailError" class="error-message"><i class="fa fa-info-circle" aria-hidden="true"></i> The password you entered is incorrect.</span> {{/message_output}} 
+                                </div>
+                                <div class="col-12 form-group">
+                                    <ul class="list-inline mb-0">
+                                        <li>
+                                            <div class="checkbox custom">
+                                                <label>
+                                                    <input name="rememberme" type="checkbox">
+                                                   <span> Remember
+                                                    Me</span></label>
+                                            </div>
+                                        </li>
+                                  
+                                    </ul>
+                                </div>
+                                {{#recaptcha}}
+                                    <div class="login-form-recaptcha mb-3">
+                                        {{{recaptcha}}}
+                                    </div>
+                                {{/recaptcha}}
+                                  <div class="login-form-forgotpassword mb-3 mr-3 text-end">
+                                    <a href="{{{config.wwwroot}}}/local/user/forgetpassword.php">{{#str}}forgotaccount{{/str}}</a>
+                                </div>
+                                <div class="login-form-submit mb-3 col-12 form-group">
+                                    <button class="btn btn-lg auth-common-btn" type="submit" id="submitButton" disabled>{{#str}}login{{/str}}</button>
+                                </div>
+                                  <div class="col-12">
+                                    <p class="mb-0">
+                                        Don’t have an account? <a href="{{{config.wwwroot}}}/local/user/register.php">Sign Up</a>
+                                    </p>
+                                </div>
+
+                            </form>
+                        </div>
+                        </div>
+                        </div>
+                        </div>
+                        </div>
+                        </div>    

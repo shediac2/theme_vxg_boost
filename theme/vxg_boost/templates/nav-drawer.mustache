@@ -1,0 +1,60 @@
+{{!
+// This file is part of Moodle - http://moodle.org/
+//
+// Moodle is free software: you can redistribute it and/or modify
+// it under the terms of the GNU General Public License as published by
+// the Free Software Foundation, either version 3 of the License, or
+// (at your option) any later version.
+//
+// Moodle is distributed in the hope that it will be useful,
+// but WITHOUT ANY WARRANTY; without even the implied warranty of
+// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+// GNU General Public License for more details.
+//
+// You should have received a copy of the GNU General Public License
+// along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+}}
+{{!
+    @template theme_vxg_boost/nav-drawer
+
+
+    Example context (json): {}
+}}
+<div id="nav-drawer" data-region="drawer" class="sidebar d-print-none moodle-has-zindex {{^navdraweropen}}closed{{/navdraweropen}}" aria-hidden="{{#navdraweropen}}false{{/navdraweropen}}{{^navdraweropen}}true{{/navdraweropen}}" tabindex="-1">
+   <div class="sidebar-wrapper">
+    <div class="sidebar-header d-flex align-items-center justify-content-between">
+                    <h4 class="sidebar-heading">Menu</h4>
+                    <a id="menucloseBtn">
+                    <img  src="{{{config.wwwroot}}}/theme/vxg_boost/style/assets/images/icons/close_icon.svg" alt="close icon" />
+                    </a>
+    </div>
+ 
+   {{^output.islogin}}
+    <ul class="sidebar-menu flex-column">
+                        <li class="sidebar-menu-item">
+                            <a class="sidebar-menu-link" href="{{{config.wwwroot}}}#why-choose-dojo">Why Choose DOJO</a>
+                        </li>
+                        <li class="sidebar-menu-item">
+                            <a class="sidebar-menu-link" href="{{{config.wwwroot}}}#top-courses">Our Top Courses</a>
+                        </li>
+                        <li class="sidebar-menu-item">
+                            <a class="sidebar-menu-link" href="{{{config.wwwroot}}}#meet-trainers">Top Trainers</a>
+                        </li>
+                       
+                        <li class="sidebar-menu-item">
+                            <a class="sidebar-menu-link" href="{{{config.wwwroot}}}#premium-contend">Premium Content</a>
+                        </li>
+                        <li class="sidebar-menu-item">
+                            <a class="sidebar-menu-link" href="{{{config.wwwroot}}}#faq">FAQ’s</a>
+                        </li>
+                    </ul>
+                   <a href="{{{config.wwwroot}}}/login/index.php?type=user" type="button" class="btn btn-primary">
+                        Sign In
+                    </a>
+           {{/output.islogin}}  
+           {{#output.islogin}}   
+    {{> theme_vxg_boost/flat_navigation }}
+    {{/output.islogin}}
+    </div>
+
+</div>

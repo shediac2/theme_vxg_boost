@@ -1,0 +1,568 @@
+{{!
+// This file is part of Moodle - http://moodle.org/
+//
+// Moodle is free software: you can redistribute it and/or modify
+// it under the terms of the GNU General Public License as published by
+// the Free Software Foundation, either version 3 of the License, or
+// (at your option) any later version.
+//
+// Moodle is distributed in the hope that it will be useful,
+// but WITHOUT ANY WARRANTY; without even the implied warranty of
+// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+// GNU General Public License for more details.
+//
+// You should have received a copy of the GNU General Public License
+// along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+}}
+{{!
+    Page footer.
+}}
+<footer id="page-footer" class="footer-popover">
+
+{{^admin}}
+
+{{#chatboxshow}}
+
+       <div class="chat-features">
+
+            <div class="chat-item-list" style="display: none;">
+                <div class="chat-item" type="button" data-bs-toggle="modal" data-bs-target="#aichat">
+                    <img src="{{{config.wwwroot}}}/theme/vxg_boost/style/assets/images/ai-chat.svg" title="AI Chat">
+                </div>
+                <div class="chat-item" type="button" data-bs-toggle="modal" data-bs-target="#adminchat">
+                    <img src="{{{config.wwwroot}}}/theme/vxg_boost/style/assets/images/admin-chat.svg" title="Admin Chat">
+                </div>
+                <div class="chat-item" type="button" data-bs-toggle="modal" data-bs-target="#supervisiorchat">
+                    <img src="{{{config.wwwroot}}}/theme/vxg_boost/style/assets/images/supervisor-chat.svg" title="Supervisor Chat">
+                </div>
+            </div>
+            <img src="{{{config.wwwroot}}}/theme/vxg_boost/style/assets/images/chat-main.svg" class="chat-toogle-image">
+        </div>
+{{/chatboxshow}}
+
+{{/admin}}
+
+
+
+    <div class="footer-content-popover container" data-region="footer-content-popover">
+        {{#output.has_communication_links}}
+            <div class="footer-section p-3 border-bottom footer-link-communication">
+                <div class="footer-support-link">{{{ output.communication_link }}}</div>
+            </div>
+        {{/output.has_communication_links}}
+        {{# output.has_popover_links }}
+            <div class="footer-section p-3 border-bottom">
+                {{# output.page_doc_link }}
+                    <div class="footer-support-link">{{{ output.page_doc_link }}}</div>
+                {{/ output.page_doc_link }}
+
+                {{# output.services_support_link }}
+                    <div class="footer-support-link">{{{ output.services_support_link }}}</div>
+                {{/ output.services_support_link }}
+
+                {{# output.supportemail }}
+                    <div class="footer-support-link">{{{ output.supportemail }}}</div>
+                {{/ output.supportemail }}
+            </div>
+        {{/ output.has_popover_links }}
+        <div class="footer-section p-3 border-bottom">
+            <div class="logininfo">
+                {{{ output.login_info }}}
+            </div>
+            <div class="tool_usertours-resettourcontainer">
+            </div>
+
+            {{{ output.standard_footer_html }}}
+            {{{ output.standard_end_of_body_html }}}
+        </div>
+        <div class="footer-section p-3">
+            <div>{{#str}}poweredbymoodle, core{{/str}}</div>
+            {{#output.moodle_release}}
+                <div>
+                    {{#str}}version, core{{/str}} {{{ output.moodle_release }}}
+                </div>
+            {{/output.moodle_release}}
+        </div>
+    </div>
+
+    <div class="footer-content-debugging footer-dark bg-dark text-light">
+        <div class="container-fluid footer-dark-inner">
+            {{{ output.debug_footer_html }}}
+        </div>
+    </div>
+</footer>
+<div class="modal fade common-modal-layout" id="favModal">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <!-- Modal body -->
+            <div class="modal-body">
+                <div class="icon-layout-modal d-flex align-items-center justify-content-center">
+                    <img src="{{{config.wwwroot}}}/theme/vxg_boost/style/assets/icons/info-icon-modal.svg" alt="" class="img-fluid"/>
+                </div>
+                <h4>Do you want to remove this from favorites ?</h4>
+                <ul class="list-inline mb-0">
+                    <li class="list-inline-item">
+                    <form method="post" action ="{{{config.wwwroot}}}/local/favorite_items/remove.php" >
+                     <input type="hidden" name="redirecturl" id="redirecturl" >
+                    <input type="hidden" name="itemid" id="itemid" >
+                    <input type="hidden" name="itemtype" id="itemtype" >
+                    <button type="submit" name="remove" class="btn modal-footer-btn yes-btn">Remove</button>
+                    </form>
+                    </li>
+                    <li class="list-inline-item">
+                        <button data-bs-dismiss="modal" id="cancelButton" class="btn modal-footer-btn no-btn">Keep</button>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="modal fade common-modal-layout" id="renewModal">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <!-- Modal body -->
+            <div class="modal-body">
+                <div class="icon-layout-modal d-flex align-items-center justify-content-center">
+                    <img src="{{{config.wwwroot}}}/theme/vxg_boost/style/assets/icons/info-icon-modal.svg" alt="" class="img-fluid"/>
+                </div>
+                <h4>Renewel Request send</h4>
+                <p>Please wait while the admin/supervisior processes your request</p>
+                <ul class="list-inline mb-0">
+                    <li class="list-inline-item">       
+                    <button type="button" class="btn modal-footer-btn yes-btn" data-bs-dismiss="modal">Okay</button>  
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+  <!--CHAT-BOAT-UI-->
+    <div class="modal chat-boat-div fade drawer right-align" id="aichat" tabindex="-1" role="dialog"
+        aria-labelledby="exampleModalLabel" aria-hidden="true">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header position-relative">
+                    <button class="close-btn">
+                        <img src="{{{config.wwwroot}}}/theme/vxg_boost/style/assets/icons/close-icon-circle.svg" alt="Close Icon" data-bs-dismiss="modal"
+                            aria-label="Close" class="img-fluid" />
+                    </button>
+                    <!-- Nav pills -->
+                    <ul class="nav nav-pills">
+                        <li class="nav-item w-100">
+                            <a class="nav-link active " data-bs-toggle="pill" href="#dojo_AI_chat">Chat with P-39</a>
+                        </li>
+                      
+                    </ul>
+                </div>
+                {{#chatboxshow}}
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-12">
+                            <!-- Tab panes -->
+                            <div class="tab-content ">
+                                <div class="tab-pane active" id="dojo_AI_chat">
+                                    <div class="w-100 main-chat-card">
+                                        {{{chatbothtml}}}
+                                    </div>
+                                </div>
+                              
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                {{/chatboxshow}}
+            </div>
+        </div>
+    </div>
+      <div class="modal chat-boat-div fade drawer right-align" id="supervisiorchat" tabindex="-1" role="dialog"
+        aria-labelledby="exampleModalLabel" aria-hidden="true">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header position-relative">
+                    <button class="close-btn">
+                        <img src="{{{config.wwwroot}}}/theme/vxg_boost/style/assets/icons/close-icon-circle.svg" alt="Close Icon" data-bs-dismiss="modal"
+                            aria-label="Close" class="img-fluid" />
+                    </button>
+                    <!-- Nav pills -->
+                    <ul class="nav nav-pills">
+                        <li class="nav-item w-100">
+                            <a class="nav-link active " data-bs-toggle="pill" href="#supervisor">Supervisor chat</a>
+                        </li>
+                      
+                    </ul>
+                </div>
+                {{#chatboxshow}}
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-12">
+                            <!-- Tab panes -->
+                            <div class="tab-content ">
+                                <div class="tab-pane" id="dojo_AI_chat">
+                                    <div class="w-100 main-chat-card">
+                                        {{{chatbothtml}}}
+                                    </div>
+                                </div>
+                                <div class="tab-pane active user-details-message" id="supervisor">
+                                    <div class="user-details-message-item" id="v-pills-tab-content-{{{stakeholderid}}}">
+                                        <div class="stakeholder-message-body-inner" id="messagescroll" >
+                                            <div class="chat-image message-body" id="chat-messages">
+
+                                            </div>
+                                        </div>
+                                        <div class="input-message-type">
+                                            <input type="hidden"  id="senderid" class="input-message" value="{{{stakeholderid}}}"/>
+                                            <input type="hidden"  id="recieverid" class="input-message" value="{{{supervisiorid}}}"/>
+                                                                                        
+                                            <input type="text" id="message-text" aria-label="input" placeholder="Write your message here" class="form-control">
+                                            <button class="send-btn" onclick="sendMessages()">Send</button>
+                                                
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                {{/chatboxshow}}
+            </div>
+        </div>
+    </div>
+      <div class="modal chat-boat-div fade drawer right-align" id="adminchat" tabindex="-1" role="dialog"
+        aria-labelledby="exampleModalLabel" aria-hidden="true">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header position-relative">
+                    <button class="close-btn">
+                        <img src="{{{config.wwwroot}}}/theme/vxg_boost/style/assets/icons/close-icon-circle.svg" alt="Close Icon" data-bs-dismiss="modal"
+                            aria-label="Close" class="img-fluid" />
+                    </button>
+                    <!-- Nav pills -->
+                    <ul class="nav nav-pills">
+                        <li class="nav-item w-100">
+                            <a class="nav-link active " data-bs-toggle="pill" href="#admin">Admin chat</a>
+                        </li>
+                      
+                    </ul>
+                </div>
+                {{#chatboxshow}}
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-12">
+                            <!-- Tab panes -->
+                            <div class="tab-content ">
+                                <div class="tab-pane active" id="admin">
+                                    <div class="w-100 main-chat-card">
+                                        {{{chatbothtml1}}}
+                                    </div>
+                                </div>
+                           
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                {{/chatboxshow}}
+            </div>
+        </div>
+    </div>
+<div class="modal fade common-modal-layout choose-avatar-modal" id="writeReview">
+   <div class="modal-dialog modal-dialog-scrollable">
+      <div class="modal-content">
+         <!-- Modal body -->
+         <div class="modal-body">
+            <div class="w-100 header-div-main text-center justify-content-center">
+               <h5 class="mb-0 ">Write a Review</h5>
+               <button data-bs-dismiss="modal">
+               <img src="{{{config.wwwroot}}}/theme/vxg_boost/style/assets/icons/close-icon.svg" alt="" class="img-fluid" />
+               </button>
+            </div>
+            <div class="row">
+               <p class="mb-0 text-start">Offer a rating from 1-5 where 1 is the lowest, and 5 is the
+                  highest in terms
+                  of quality of the content.
+               </p>
+               <div class="rating-review d-flex">
+                  <div class="review-item"  data-value="1">
+                     <input type="radio" id="star1" class="star" name="rating" value="1" data-value="1">
+                     <label for="star1">
+                        <svg width="39" height="38" viewBox="0 0 39 38" fill="none"
+                           xmlns="http://www.w3.org/2000/svg">
+                           <path
+                              d="M21.2885 1.5718C20.5549 0.0852358 18.4351 0.0852358 17.7015 1.5718L13.2779 10.5356C12.9864 11.1264 12.4226 11.5357 11.7706 11.6299L1.88752 13.0585C0.246585 13.2956 -0.409766 15.3117 0.777033 16.4695L7.9325 23.45C8.40361 23.9096 8.61845 24.5715 8.50703 25.2202L6.81531 35.0691C6.5347 36.7027 8.24905 37.9491 9.71649 37.1783L18.5649 32.5304C19.1473 32.2245 19.8427 32.2245 20.425 32.5304L29.2735 37.1783C30.7409 37.9491 32.4553 36.7027 32.1747 35.0691L30.4831 25.221C30.3716 24.5719 30.5869 23.9095 31.0586 23.4499L38.212 16.4812C39.3994 15.3244 38.7448 13.3082 37.1044 13.0695L27.2181 11.6308C26.5668 11.536 26.0038 11.1269 25.7126 10.5367L21.2885 1.5718Z"
+                              fill="#556B71" />
+                        </svg>
+                     </label>
+                  </div>
+                  <div class="review-item" data-value="2">
+                     <input type="radio" id="star2" class="star" name="rating" value="2" data-value="2">
+                     <label for="star2">
+                        <svg width="39" height="38" viewBox="0 0 39 38" fill="none"
+                           xmlns="http://www.w3.org/2000/svg">
+                           <path
+                              d="M21.2885 1.5718C20.5549 0.0852358 18.4351 0.0852358 17.7015 1.5718L13.2779 10.5356C12.9864 11.1264 12.4226 11.5357 11.7706 11.6299L1.88752 13.0585C0.246585 13.2956 -0.409766 15.3117 0.777033 16.4695L7.9325 23.45C8.40361 23.9096 8.61845 24.5715 8.50703 25.2202L6.81531 35.0691C6.5347 36.7027 8.24905 37.9491 9.71649 37.1783L18.5649 32.5304C19.1473 32.2245 19.8427 32.2245 20.425 32.5304L29.2735 37.1783C30.7409 37.9491 32.4553 36.7027 32.1747 35.0691L30.4831 25.221C30.3716 24.5719 30.5869 23.9095 31.0586 23.4499L38.212 16.4812C39.3994 15.3244 38.7448 13.3082 37.1044 13.0695L27.2181 11.6308C26.5668 11.536 26.0038 11.1269 25.7126 10.5367L21.2885 1.5718Z"
+                              fill="#556B71" />
+                        </svg>
+                     </label>
+                  </div>
+                  <div class="review-item" data-value="3">
+                     <input type="radio" id="star3" class="star" name="rating" value="3" data-value="3">
+                     <label for="star3">
+                        <svg width="39" height="38" viewBox="0 0 39 38" fill="none"
+                           xmlns="http://www.w3.org/2000/svg">
+                           <path
+                              d="M21.2885 1.5718C20.5549 0.0852358 18.4351 0.0852358 17.7015 1.5718L13.2779 10.5356C12.9864 11.1264 12.4226 11.5357 11.7706 11.6299L1.88752 13.0585C0.246585 13.2956 -0.409766 15.3117 0.777033 16.4695L7.9325 23.45C8.40361 23.9096 8.61845 24.5715 8.50703 25.2202L6.81531 35.0691C6.5347 36.7027 8.24905 37.9491 9.71649 37.1783L18.5649 32.5304C19.1473 32.2245 19.8427 32.2245 20.425 32.5304L29.2735 37.1783C30.7409 37.9491 32.4553 36.7027 32.1747 35.0691L30.4831 25.221C30.3716 24.5719 30.5869 23.9095 31.0586 23.4499L38.212 16.4812C39.3994 15.3244 38.7448 13.3082 37.1044 13.0695L27.2181 11.6308C26.5668 11.536 26.0038 11.1269 25.7126 10.5367L21.2885 1.5718Z"
+                              fill="#556B71" />
+                        </svg>
+                     </label>
+                  </div>
+                  <div class="review-item" data-value="4">
+                     <input type="radio" id="star4" class="star" name="rating" value="4" data-value="4">
+                     <label for="star4">
+                        <svg width="39" height="38" viewBox="0 0 39 38" fill="none"
+                           xmlns="http://www.w3.org/2000/svg">
+                           <path
+                              d="M21.2885 1.5718C20.5549 0.0852358 18.4351 0.0852358 17.7015 1.5718L13.2779 10.5356C12.9864 11.1264 12.4226 11.5357 11.7706 11.6299L1.88752 13.0585C0.246585 13.2956 -0.409766 15.3117 0.777033 16.4695L7.9325 23.45C8.40361 23.9096 8.61845 24.5715 8.50703 25.2202L6.81531 35.0691C6.5347 36.7027 8.24905 37.9491 9.71649 37.1783L18.5649 32.5304C19.1473 32.2245 19.8427 32.2245 20.425 32.5304L29.2735 37.1783C30.7409 37.9491 32.4553 36.7027 32.1747 35.0691L30.4831 25.221C30.3716 24.5719 30.5869 23.9095 31.0586 23.4499L38.212 16.4812C39.3994 15.3244 38.7448 13.3082 37.1044 13.0695L27.2181 11.6308C26.5668 11.536 26.0038 11.1269 25.7126 10.5367L21.2885 1.5718Z"
+                              fill="#556B71" />
+                        </svg>
+                     </label>
+                  </div>
+                  <div class="review-item" data-value="5">
+                     <input type="radio" id="star5" class="star" name="rating" value="5" data-value="5">
+                     <label for="star5">
+                        <svg width="39" height="38" viewBox="0 0 39 38" fill="none"
+                           xmlns="http://www.w3.org/2000/svg">
+                           <path
+                              d="M21.2885 1.5718C20.5549 0.0852358 18.4351 0.0852358 17.7015 1.5718L13.2779 10.5356C12.9864 11.1264 12.4226 11.5357 11.7706 11.6299L1.88752 13.0585C0.246585 13.2956 -0.409766 15.3117 0.777033 16.4695L7.9325 23.45C8.40361 23.9096 8.61845 24.5715 8.50703 25.2202L6.81531 35.0691C6.5347 36.7027 8.24905 37.9491 9.71649 37.1783L18.5649 32.5304C19.1473 32.2245 19.8427 32.2245 20.425 32.5304L29.2735 37.1783C30.7409 37.9491 32.4553 36.7027 32.1747 35.0691L30.4831 25.221C30.3716 24.5719 30.5869 23.9095 31.0586 23.4499L38.212 16.4812C39.3994 15.3244 38.7448 13.3082 37.1044 13.0695L27.2181 11.6308C26.5668 11.536 26.0038 11.1269 25.7126 10.5367L21.2885 1.5718Z"
+                              fill="#556B71" />
+                        </svg>
+                     </label>
+                  </div>
+               </div>
+               <div class="textarea">
+                  <input type="hidden" id="courseid" value="{{{courseid}}}">
+                  <textarea rows="4" name="review" id="userreview" placeholder="Write a review."></textarea>
+               </div>
+            </div>
+            <div class="d-sm-flex">
+               <button id="cancelreview" class="button secondaryButton w-100 mt-4 me-sm-2" data-bs-dismiss="modal">
+               Cancel
+               </button>
+               <button id="submit-review" disabled class="button primaryButton w-100 mt-4 ms-sm-2">
+               Submit Review
+               </button>
+            </div>
+         </div>
+      </div>
+   </div>
+</div>
+<!-- All Reviews Popup -->
+<div class="modal fade common-modal-layout choose-avatar-modal" id="allReview">
+   <div class="modal-dialog modal-dialog-scrollable">
+      <div class="modal-content">
+         <!-- Modal body -->
+         <div class="modal-body watch-courses-video ">
+            <div class="w-100 header-div-main">
+               <h5 class="mb-0 text-start">Reviews</h5>
+               <button data-bs-dismiss="modal">
+               <img src="{{{config.wwwroot}}}/theme/vxg_boost/style/assets/icons/close-icon.svg" alt="" class="img-fluid" />
+               </button>
+            </div>
+            <div class="reviews-wrapper">
+               <div class="reviews-list">
+                  {{#allratings}}
+                  <div class="reviews-list-item">
+                     <div class="reviews-list-item-header">
+                         <div class="chat-parent">
+                        
+                           <div class="user-image">
+                              {{{imageurl}}}
+                           </div>
+                           <div class="user-name">
+                              {{{username}}}
+                           </div>
+                           </div>
+                        <div class="reating">
+                           <img src="{{{config.wwwroot}}}/theme/vxg_boost/style/assets/icons/start_icon.svg" alt="start icon" />
+                           <span>{{{rating}}}</span>
+                        </div>
+                     </div>
+                     <p class="review-description">
+                        {{{review}}}
+                     </p>
+                     <div class="review-time">
+                        {{{datetime}}}
+                     </div>
+                  </div>
+                  {{/allratings}}
+                  {{^allratings}} <p>No reviews available</p>{{/allratings}}
+               </div>
+               {{#course_completed}}
+               <div class="text-center">
+                  <button class="button primaryButton mt-4" data-bs-toggle="modal"
+                     data-bs-target="#writeReview">
+                  Write a Review
+                  </button>
+               </div>
+               {{/course_completed}}
+            </div>
+         </div>
+      </div>
+   </div>
+</div>
+
+{{^admin}}
+
+    <script>
+         $(document).ready(function () {
+            const cardCount = $('.lesson-activities-card').length;
+
+            if (cardCount < 6) {
+                $('.lesson-activities-card-list').addClass('horizontal-layout');
+            } else {
+                $('.slider').slick({
+                    slidesToShow: 3,
+                    slidesToScroll: 1,
+                    rows: 2,
+                    dots: false,
+                    infinite: false,
+                    autoplay: false,
+                    autoplaySpeed: 3000,
+                     responsive: [
+                    {
+                        breakpoint: 768,  
+                        settings: {
+                            slidesToShow: 2,
+                        }
+                    },
+                    {
+                        breakpoint: 480, 
+                        settings: {
+                            slidesToShow: 1
+                        }
+                    }
+                ]
+                });
+            }
+        });
+    </script>
+    {{/admin}}
+{{#js}}
+require(['theme_boost/footer-popover'], function(FooterPopover) {
+    FooterPopover.init();
+});
+{{^admin}}
+window.addEventListener('click', function(event) {
+    const modalElement = document.querySelector('#favModal');
+    if (modalElement ) {
+       modalElement.style.display = "none";  
+    }
+    const renewmodalElement = document.querySelector('#renewModal');
+    if (renewmodalElement ) {
+       renewmodalElement.style.display = "none";  
+    }
+   
+});
+const renewalok = document.getElementById('renewalok'); 
+   if (renewalok) {
+    renewalok.addEventListener('click', function () {
+        window.location.reload();
+    });
+}
+
+const userTimezone = Intl.DateTimeFormat().resolvedOptions().timeZone;
+
+// Send timezone to the server
+M.cfg.usertimezone = userTimezone;
+fetch(M.cfg.wwwroot +'/local/user/timezone.php', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ timezone: userTimezone }),
+});
+
+
+const stars = document.querySelectorAll('.review-item');
+const reviewField = document.getElementById('userreview');
+const submitBtn = document.getElementById('submit-review');
+let rating = 0;
+function checkFormCompletion() {
+    if(submitBtn) {
+if (rating > 0 && reviewField.value.trim().length > 0) {
+submitBtn.disabled = false;
+submitBtn.classList.add('enabled');
+} else {
+submitBtn.disabled = true;
+submitBtn.classList.remove('enabled');
+}
+    }
+}
+// Function to reset the stars (set all to unfilled)
+function resetStars() {
+stars.forEach(star => {
+star.classList.remove('filled');
+});
+}
+// Function to fill stars up to the hovered or clicked star
+function fillStars(rating) {
+resetStars();
+for (let i = 0; i < rating; i++) {
+stars[i].classList.add('filled');
+}
+}
+// Handle hover events for visual feedback
+stars.forEach(star => {  
+star.addEventListener('click', (event) => {
+rating = event.target.getAttribute('data-value');
+fillStars(rating);
+checkFormCompletion();
+// Send the rating to the server using AJAX
+//  submitRating(rating);
+});
+});
+// Get the submit button and add a click event listener
+const submitButton = document.getElementById('submit-review');
+const cancelreview = document.getElementById('cancelreview');
+submitButton.addEventListener('click', function() {
+console.log("asdasdasdasdasdasd");
+// Get the checked radio button's value
+const checkedRating = getCheckedRating();
+console.log('Checked rating:', checkedRating);
+submitRating(checkedRating);
+});
+cancelreview.addEventListener('click', function() {
+resetStars();
+document.getElementById('userreview').value='';
+checkFormCompletion();
+rating = '0';
+});
+function submitRating(rating) {
+const review = document.getElementById('userreview').value;
+const courseid = document.getElementById('courseid').value;
+$.ajax({
+url: M.cfg.wwwroot+'/mod/videotime/submit_rating.php',
+type: 'POST',
+data: { rating: rating, review: review, courseid:courseid },
+success: function(response) {
+resetStars();                
+document.getElementById('userreview').value='';
+document.getElementById('writeReview').style.display = '';
+document.getElementById('writeReview').classList.remove('show');
+document.getElementById('writeReview').classList.add('hide');
+location.reload();
+},
+error: function(xhr, status, error) {
+console.error('Error occurred: ' + error);
+}
+});
+}
+// Function to get the checked radio button's value
+function getCheckedRating() {
+const ratings = document.querySelectorAll('input[name="rating"]');
+for (const rating of ratings) {
+if (rating.checked) {
+return rating.value; // Return the value of the checked radio button
+}
+}
+return null; // Return null if no rating is checked
+}
+reviewField.addEventListener('input', checkFormCompletion);
+{{/admin}}
+{{/js}}

@@ -1,0 +1,253 @@
+{{> theme_vxg_boost/head }}
+
+<body {{{ bodyattributes }}}>
+
+<div id="page-wrapper">
+
+    {{{ output.standard_top_of_body_html }}}
+
+    <div id="page" class="container-fluid mt-0">
+        <div id="page-content" class="row">
+            <div id="region-main-box" class="col-12">
+<div class="container-fluid auth-main-fluid">
+    <div class="container position-relative">
+       <a onclick="backStep()" id="backbutton" class="d-none back-btn btn d-flex align-items-center justify-content-center rounded-circle p-0">
+            <img src="../../theme/vxg_boost/style/assets/icons/prev_arrow.svg" alt="" class="img-fluid"/>
+        </a>
+        <div class="row">
+            <div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-12 mx-auto auth-main-card auth-main-card-profile">
+                <div class="row">
+                    <div class="col-12">
+                        <a href="{{{ config.wwwroot }}}" class="navbar-brand custom-logo-auth aabtn {{# output.should_display_navbar_logo }}has-logo{{/ output.should_display_navbar_logo }}
+            {{^ output.should_display_navbar_logo }}
+                d-none d-sm-inline
+            {{/ output.should_display_navbar_logo }}
+                ">
+            {{# output.should_display_navbar_logo }}
+                <span class="logo d-none d-sm-inline">
+                     <img src="{{{config.wwwroot}}}/theme/vxg_boost/style/assets/images/ASI-Education-Pro-Favicon.png" alt="{{sitename}}">
+                </span>
+            {{/ output.should_display_navbar_logo }}
+           
+        </a>
+        {{#message_output}} 
+<p>{{{message_output}}}</p>
+{{/message_output}}
+
+                       
+                        <div class="progress-bar">
+                            <div class="progress-active" style="width: 90px"></div>
+                        </div>
+                         <form class="common-form" id="myForm" method="post" action="create_profile.php" enctype="multipart/form-data">
+                            <div id="step-1" class="row content active">
+                                <div class="col-12 col-sm-10 col-lg-8 col-xl-8 col-md-7 mx-auto">
+                                    <h5 class="profile-details-heading">Enter your first and last name.</h5>
+                                </div>
+                                <div class="form-group col-12 col-sm-10 col-lg-8 col-xl-8 col-md-7 mx-auto">
+                                    <input type="text" {{#user.firstname}}value="{{{user.firstname}}}"{{/user.firstname}} aria-label="required" id="firstname" name="firstname"  class="form-control without-icon"
+                                           placeholder="Enter First Name"/>
+                                </div>
+                                <div class="col-12 col-sm-10 col-lg-8 col-xl-8 col-md-7 mx-auto form-group">
+                                    <input type="text" {{#user.lastname}} value="{{{user.lastname}}}" {{/user.lastname}} aria-label="required"  id="lastname" name="lastname"  class="form-control without-icon"
+                                           placeholder="Enter Last Name"/>
+                                </div>
+                                <div class="form-group col-12 col-sm-10 col-lg-8 col-xl-8 col-md-7 mx-auto">
+                                    <button type="button" {{^user.lastname}} disabled  {{/user.lastname}} id="step1-next" onclick="nextStep()" class="auth-common-btn btn">Next</button>
+                                </div>
+                            </div>
+                            <div id="step-2" class="row content ">
+                                <div class="col-12 col-sm-10 col-lg-8 col-xl-8 col-md-7 mx-auto">
+                                    <h5 class="profile-details-heading">Select a Profile Picture</h5>
+                                         <p class="error-message" style="text-align:center !important; color:#f36060 "></p>
+                                </div>
+                                <div class="form-group col-12 col-sm-10 col-lg-8 col-xl-8 col-md-7 mx-auto"     >
+                                    <div id="profile_picture" class="profile-picture-div position-relative hidden">
+                                  
+                                    <div id="pp">
+                                    {{#fileurl}}
+                                        <img src="{{{fileurl}}}" alt=""
+                                             class="img-fluid profile-img 1"/>
+                                             {{/fileurl}}
+                                             {{^fileurl}}
+                                               <img src="{{{config.wwwroot}}}/theme/vxg_boost/style/assets/icons/profile-picture-dummy.svg" alt=""
+                                             class="img-fluid profile-img 2"/>
+                                             {{/fileurl}}
+                                             </div>
+                                        <input class="d-none" name="userpicture" id="file" type="file" aria-label="file" accept=".jpg, .jpeg, .png" onchange="formatcheck()"/>
+
+                                    </div>
+                                    <div id="avatar_picture" class="row avatar-row-custom ">
+                                        <div class="col-12">
+                                            <ul class="list-inline">
+                                                <li class="list-inline-item">
+                                                    <div class="avatar-card">
+                                                        <img src="{{{config.wwwroot}}}/theme/vxg_boost/style/assets/avatar/Profile-Industry.png" alt="Profile-Industry" class="img-fluid"/>
+                                                    </div>
+                                                </li>
+                                                <li class="list-inline-item">
+                                                    <div class="avatar-card">
+                                                        <img src="{{{config.wwwroot}}}/theme/vxg_boost/style/assets/avatar/Profile-LPTA.png" alt="Profile-LPTA" class="img-fluid"/>
+                                                    </div>
+                                                </li>
+                                                <li class="list-inline-item">
+                                                    <div class="avatar-card">
+                                                        <img src="{{{config.wwwroot}}}/theme/vxg_boost/style/assets/avatar/Profile-Ninja.png" alt="Profile-Ninja" class="img-fluid"/>
+                                                    </div>
+                                                </li>
+                                                <li class="list-inline-item">
+                                                    <div class="avatar-card">
+                                                        <img src="{{{config.wwwroot}}}/theme/vxg_boost/style/assets/avatar/Profile-old-lady.png" alt="Profile-old-lady" class="img-fluid"/>
+                                                    </div>
+                                                </li>
+                                                <li class="list-inline-item">
+                                                    <div class="avatar-card">
+                                                        <img src="{{{config.wwwroot}}}/theme/vxg_boost/style/assets/avatar/Profile-old-man.png" alt="Profile-old-man" class="img-fluid"/>
+                                                    </div>
+                                                </li>
+                                                <li class="list-inline-item">
+                                                    <div class="avatar-card">
+                                                        <img src="{{{config.wwwroot}}}/theme/vxg_boost/style/assets/avatar/Profile-small-business.png" alt="Profile-small-business" class="img-fluid"/>
+                                                    </div>
+                                                </li>
+                                                <li class="list-inline-item">
+                                                    <div class="avatar-card">
+                                                        <img src="{{{config.wwwroot}}}/theme/vxg_boost/style/assets/avatar/Profile-Unicorn.png" alt="Profile-Unicorn" class="img-fluid"/>
+                                                    </div>
+                                                </li>
+                                                <li class="list-inline-item">
+                                                    <div class="avatar-card">
+                                                        <img src="{{{config.wwwroot}}}/theme/vxg_boost/style/assets/avatar/Profile-voluntold.png" alt="Profile-voluntold" class="img-fluid"/>
+                                                    </div>
+                                                </li>
+                                                <li class="list-inline-item">
+                                                    <div class="avatar-card">
+                                                        <img src="{{{config.wwwroot}}}/theme/vxg_boost/style/assets/avatar/Profile-VOSB.png" alt="Profile-VOSB" class="img-fluid"/>
+                                                    </div>
+                                                </li>
+                                                <li class="list-inline-item">
+                                                    <div class="avatar-card">
+                                                        <img src="{{{config.wwwroot}}}/theme/vxg_boost/style/assets/avatar/Profile-FAR-Nerd-aa.png" alt="Profile-FAR-Nerd-aa" class="img-fluid"/>
+                                                    </div>
+                                                </li>
+                                                <li class="list-inline-item">
+                                                    <div class="avatar-card">
+                                                        <img src="{{{config.wwwroot}}}/theme/vxg_boost/style/assets/avatar/Profile-FAR-nerd-boy.png" alt="Profile-FAR-nerd-boy" class="img-fluid"/>
+                                                    </div>
+                                                </li>
+                                                <li class="list-inline-item">
+                                                    <div class="avatar-card">
+                                                        <img src="{{{config.wwwroot}}}/theme/vxg_boost/style/assets/avatar/Profile-FAR-Nerd-girl.png" alt="Profile-FAR-Nerd-girl" class="img-fluid"/>
+                                                    </div>
+                                                </li>
+                                                <li class="list-inline-item">
+                                                    <div class="avatar-card">
+                                                        <img src="{{{config.wwwroot}}}/theme/vxg_boost/style/assets/avatar/Profile-Gov-noob.png" alt="Profile-Gov-noob" class="img-fluid"/>
+                                                    </div>
+                                                </li>
+                                                <li class="list-inline-item">
+                                                    <div class="avatar-card">
+                                                        <img src="{{{config.wwwroot}}}/theme/vxg_boost/style/assets/avatar/Profile-Gov.png" alt="Profile-Gov" class="img-fluid"/>
+                                                    </div>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="form-group col-12 col-sm-10 col-lg-8 col-xl-8 col-md-7 mx-auto">
+                                    <button type="button" {{^fileurl}} disabled {{/fileurl}} id="step2-next" onclick="nextStep()" class="auth-common-btn btn">Next</button>
+                                </div>
+                                <div class="col-12 col-sm-10 col-lg-8 col-xl-8 col-md-7 mx-auto">
+                                    <p><a id="toggleButton"
+                                          style="font-weight: 500;text-decoration: underline" href="javascript:void(0)"> </a></p>
+                                </div>
+                            </div>
+                            <div id="step-3" class="row content ">
+                                <div class="col-12 mx-auto">
+                                    <h5 class="profile-details-heading">Select Your Current Role</h5>
+                                </div>
+                                <div class="col-12 form-group">
+                                    <ul id="subrole-checklist" class="mb-0 list-inline text-center">
+                                        {{#subroles}}
+                                        <li class="list-inline-item">
+                                            <div class="cat action">
+                                                <label>
+                                                    <input type="radio" name="subrole" value="{{value}}" {{#isSelected}}checked{{/isSelected}}><span>{{label}}</span>
+                                                </label>
+                                            </div>
+                                        </li>
+                                        {{/subroles}}
+                                  <li class="list-inline-item">
+                                            <div class="cat action">
+                                                <label>
+                                                    <input type="radio" name="subrole" value="8" {{^subrolefound}}checked{{/subrolefound}}><span>Others</span>
+                                                </label>
+                                            </div>
+                                        </li>
+                                    </ul>
+                                </div>
+                                <div id="role_input" class="hidden profile-input">
+                                    <div class="col-12 col-sm-10 col-lg-8 col-xl-8 col-md-7 mx-auto">
+                                        <h5 style="font-size: 24px;line-height: 32px;margin-bottom: 12px;" class="profile-details-heading">Others, Please Specify</h5>
+                                    </div>
+                                    <div style="padding: 3px;"class="col-12 col-sm-10 col-lg-8 col-xl-8 col-md-7 mx-auto form-group">
+                                        <input {{^subrolefound}} value="{{{selectedSubrole}}}" {{/subrolefound}}type="text" id="subrole" name="subroletext"  class="form-control without-icon"
+                                               placeholder="Current Role"/>
+                                    </div>
+                                </div>
+                              
+                                <div class="form-group col-12 col-sm-10 col-lg-8 col-xl-8 col-md-7 mx-auto">
+                                    <button type="button"  id="step3-next" onclick="nextStep()" class="auth-common-btn btn"  {{^user.subrole}}disabled{{/user.subrole}}>Next</button>
+                                </div>
+                            </div>
+                            <div id="step-4" class="row content ">
+                                <div class="col-12 col-sm-10 col-lg-8 col-xl-8 col-md-7 mx-auto">
+                                    <h5 class="profile-details-heading">Current Agency</h5>
+                                </div>
+                                <div class="col-12 col-sm-10 col-lg-8 col-xl-8 col-md-7 mx-auto form-group">
+                                    <input  value="{{#user.agency}} {{{user.agency}}}{{/user.agency}}" type="text" name="agency"id="agency" aria-label="input" class="form-control without-icon"
+                                           placeholder="Enter Agency"/>
+                                </div>
+                                <div class="col-12 col-sm-10 col-lg-8 col-xl-8 col-md-7 mx-auto col-12 form-group">
+                                    <button type="button" {{^user.agency}} disabled  {{/user.agency}}id="step4-next" onclick="nextStep()" class="auth-common-btn btn">Next</button>
+                                </div>
+                            </div>
+                            <div id="step-5" class="row content ">
+                                <div class="col-12 col-sm-10 col-lg-8 col-xl-8 col-md-7 mx-auto">
+                                    <h5 class="profile-details-heading"> Department</h5>
+                                </div>
+                                <div class="col-12 col-sm-10 col-lg-8 col-xl-8 col-md-7 mx-auto form-group">
+                              
+                                  <input  value="{{#user.department}} {{{user.department}}}{{/user.department}}" type="text" name="department" id="department" aria-label="input" class="form-control without-icon"
+                                           placeholder="Enter Department"/>
+                               
+                            
+                                </div>
+                                <div class="form-group col-12 col-sm-10 col-lg-8 col-xl-8 mx-auto col-md-7">
+                                    <button type="submit"  {{^user.department}}disabled{{/user.department}} id="step5-next"  name="updateprofile"  class="auth-common-btn btn">Next
+                                    </button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+         </div>
+        </div>
+    </div>
+
+</div>
+
+</body>
+</html>
+{{#js}}
+require(['theme_boost/loader']);
+require(['theme_boost/drawer'], function(mod) {
+    mod.init();
+});
+
+   
+  
+{{/js}}

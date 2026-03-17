@@ -1,0 +1,1481 @@
+.result-card-list .result-card.correct .progress-circle-correct {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    background: conic-gradient(#34c759 calc(80% * 1turn),
+            #22342b 0);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    margin: auto;
+    box-shadow: 0px 8.58px 61.29px 0px #34C75966;
+}
+
+.result-card-list .result-card.incorrect .progress-circle-incorrect {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    background: conic-gradient(#FF3B30 calc(80% * 1turn),
+            #372426 0);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    margin: auto;
+    box-shadow: 0px 8.58px 61.29px 0px #FF3B3066;
+}
+
+
+.vertical-header .nav-menu .nav-menu-item .nav-menu-item-link .nav-menu-item-icon .count {
+    position: absolute;
+    font-size: 8px;
+    background: red;
+    height: 20px;
+    width: 20px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    right: -8px;
+    top: -6px;
+}
+
+.expand-header.expanded .vertical-header .nav-menu .nav-menu-item .nav-menu-item-link .nav-menu-item-icon .count {
+    right: 13px;
+}
+
+.vertical-header .nav-menu .nav-menu-item .nav-menu-item-link  .nav-menu-item-icon {
+    position: relative;
+}
+
+@media only screen and (min-width: 320px) and (max-width:767px) {
+    .auth-main-fluid {
+        padding: 30px 12px;
+    }
+
+    .auth-main-fluid .auth-main-card h1 {
+        font-size: 24px;
+        line-height: 28px;
+        margin-bottom: 10px;
+    }
+
+    .auth-main-fluid .auth-main-card h6 {
+        font-size: 16px;
+        line-height: 18px;
+        margin-bottom: 45px;
+    }
+
+    #page-local-change_password-change_password .notifications-list li {
+        font-size: 16px;
+        line-height: normal;
+    }
+    #page-local-change_password-change_password .settings-details-div .subscription-row h4  {
+        font-size: 22px;
+        margin-bottom: 10px;
+    }
+    #page-local-change_password-change_password .settings-details-div .subscription-row p {
+        margin-bottom: 20px;
+        font-size: 16px;
+    }
+
+    #page-local-change_password-change_password .row.subscription-row {
+        margin-bottom: 20px;
+    }
+    #page-local-change_password-change_password .subscription-row-premium {
+        padding: 20px 10px;
+    }
+    #page-local-change_password-change_password .subscription-row-premium .premium-header h2 {
+        line-height: normal;
+    }
+    
+    #page-local-user-pendingrequest .auth-main-fluid .auth-main-card h6  {
+        line-height: auto;
+    }
+    #page-local-user-pendingrequest .auth-main-fluid {
+        padding: 20px 0;
+    }
+    .common-form .form-group {
+        margin-bottom: 18px;
+    }
+
+    .common-form .form-group .form-control {
+        height: 55px;
+        padding: 3px 45px;
+        font-size: 14px;
+    }
+
+    .common-form .form-group .common-icon-auth-left,
+    .common-form .form-group .common-icon-auth-right {
+        top: 15px;
+    }
+
+    .common-form .form-group .forgot-password {
+        font-size: 14px;
+    }
+
+    .common-form .form-group .auth-common-btn.btn {
+        height: 55px;
+        font-size: 14px;
+    }
+
+    .common-form p {
+        font-size: 14px;
+    }
+
+    .common-form .form-group .custom.checkbox>label {
+        font-size: 13px;
+        line-height: 18px;
+    }
+
+    .common-form .form-group .custom input[type=checkbox]:after {
+        top: -3px;
+        left: -2px;
+        width: 18px;
+        height: 18px;
+    }
+
+    .common-form .form-group .custom input[type=checkbox]:before {
+        left: 2px;
+        width: 10px;
+        height: 5.5px;
+        top: 2px;
+    }
+
+    .auth-main-fluid .back-btn.btn {
+        width: 35px;
+        height: 35px;
+        z-index: 9;
+    }
+
+    .custom-condition-row {
+        padding: 15px;
+    }
+
+    .custom-condition-row .modal-header .condition-header-details .condition-header-details h6 {
+        font-size: 18px;
+        line-height: 24px;
+    }
+
+    .custom-condition-row .modal-header .condition-header-details .condition-header-details p {
+        font-size: 12px;
+    }
+
+    .privacy-policy-page .custom-condition-row .modal-header .condition-header-details .condition-header-details p, 
+    .terms-condition-page .custom-condition-row .modal-header .condition-header-details .condition-header-details p {
+        font-size: 14px;
+    }
+
+    .privacy-policy-page .custom-condition-row .modal-body p, 
+    .terms-condition-page .custom-condition-row .modal-body p {
+        font-size: 16px;
+        line-height: normal;
+    }
+
+    .privacy-policy-page .custom-condition-row .modal-body ul li, 
+    .terms-condition-page .custom-condition-row .modal-body ul li {
+        font-size: 16px;
+    }
+    
+    .about-us-page .about-us-page-content .page-heading {
+        font-size: 28px;
+        margin-bottom: 0;
+    }
+    .about-us-page .about-us-page-content .page-title {
+        font-size: 38px;
+    }
+    .about-us-page .about-us-page-content p, 
+    .about-us-page .about-us-page-content .our-mission ul li {
+        font-size: 18px;
+    }
+
+    .custom-condition-row .modal-header {
+        padding: 10px 0;
+    }
+
+    .custom-condition-row .modal-body {
+        padding: 15px 0;
+        height: calc(100vh - 175px);
+    }
+
+    .custom-condition-row .modal-body h5 {
+        font-size: 18px;
+        line-height: 21px;
+        margin-bottom: 5px;
+    }
+
+    .custom-condition-row .modal-body p {
+        font-size: 13px;
+        line-height: 23px;
+        margin-bottom: 15px;
+    }
+
+    .auth-main-fluid .auth-main-card .progress-bar {
+        width: 100%;
+        margin: 30px auto;
+    }
+
+    .common-form .profile-details-heading {
+        font-size: 24px;
+        line-height: 32px;
+        margin-bottom: 30px;
+    }
+
+    .auth-main-fluid .auth-main-card .create-profile-logo-heading {
+        font-size: 40px;
+        line-height: 54px;
+        letter-spacing: 22px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    #page-local-user-create_profile .avatar-row-custom ul li .avatar-card {
+        width: 70px;
+        height: 70px;
+        border-radius: 16px;
+    }
+    #page-local-user-create_profile .avatar-row-custom ul li .avatar-card img {
+        height: 70px;
+        width: 70px;
+        border-radius: 16px;
+    }
+    #page-local-user-subscriptionrequest .auth-main-fluid {
+        padding: 20px 0;
+    }
+
+    .common-form .form-group .cat {
+        margin-top: 5px;
+        margin-bottom: 5px;
+    }
+
+    .common-form .form-group .cat label span {
+        font-size: 12px;
+        line-height: 21px;
+        border-radius: 8px;
+        height: 40px;
+        padding: 2px 10px;
+    }
+
+    .avatar-row-custom ul li.list-inline-item:not(:last-child) {
+        margin-right: 6px;
+    }
+
+    .avatar-row-custom ul li {
+        margin: 3px 0;
+    }
+
+    .avatar-row-custom ul li .avatar-card {
+        width: 70px;
+        height: 70px;
+        border-radius: 8px;
+    }
+
+    .avatar-row-custom {
+        padding: 12px 0 0 6px;
+        border-radius: 12px;
+    }
+
+    .subscription-row-premium.subscription-row-premium-create {
+        position: relative;
+        right: 0;
+        height: auto;
+        padding: 20px 10px;
+        width: 100%;
+        margin-bottom: 0;
+    }
+
+    .subscription-row-premium.subscription-row-premium-create .button.primaryButton {
+        position: unset;
+        margin: 10px 0 0;
+        width: 100%;
+    }
+
+    .subscription-row-premium .features-col+.summary-col {
+        margin-top: 20px;
+    }
+
+    .common-form.common-form-update {
+        padding: 15px 0;
+    }
+
+    .common-form.common-form-update h1 {
+        line-height: 30.56px !important;
+    }
+
+    .common-form.common-form-update p {
+        font-size: 14px;
+        line-height: 21px;
+        margin-bottom: 20px;
+    }
+
+    .subscription-row-premium .premium-header h2 {
+        font-size: 22px;
+    }
+
+    .subscription-row-premium .premium-header span {
+        font-size: 18px;
+    }
+
+    .subscription-row-premium .features-col h6 {
+        font-size: 18px;
+        margin-bottom: 15px;
+    }
+
+    .subscription-row-premium .features-col .feature-details-div .feature-description {
+        font-size: 14px;
+    }
+
+    .subscription-row-premium .features-col .feature-details-div {
+        margin-bottom: 15px;
+    }
+
+    .subscription-row-premium .summary-col h6 {
+        margin-bottom: 10px;
+    }
+
+    .subscription-row-premium .summary-col ul {
+        padding: 7px 0;
+    }
+
+    .subscription-row-premium .summary-col ul.grand-total li {
+        font-size: 20px;
+    }
+
+    .back-to-top a {
+        font-size: 14px;
+    }
+
+    .header-main h1 {
+        font-size: 24px;
+        line-height: 34px;
+        margin-bottom: 10px;
+    }
+
+    .header-main p {
+        font-size: 14px;
+        line-height: 21px;
+    }
+
+    .header-main ul {
+        justify-content: flex-start;
+        margin-top: 15px;
+    }
+
+    .header-main ul li .search-input,
+    .header-main ul li {
+        width: 100%;
+    }
+
+    .header-main ul li .search-input .form-control {
+        width: 100%;
+        font-size: 14px;
+    }
+
+    .continue-watching-list.continue-watching-row .continue-watching-list-item .watching-info .title {
+        font-size: 18px;
+    }
+
+    .continue-watching-list .continue-watching-list-item.continue-watching-list-item-category .category-img .watching-info ul {
+        margin-top: 6px;
+    }
+
+    .continue-watching-list .continue-watching-list-item.continue-watching-list-item-category .category-img .watching-info ul li {
+        font-size: 14px;
+        line-height: 21px;
+    }
+
+    .continue-watching-list .continue-watching-list-item.continue-watching-list-item-category .category-img .watching-info ul li .time-details {
+        font-size: 14px;
+    }
+
+    .continue-watching-list .continue-watching-list-item.continue-watching-list-item-category .category-img .watching-info ul li span {
+        font-size: 14px;
+    }
+
+    .continue-watching-list .continue-watching-list-item.continue-watching-list-item-category .category-img .watching-info .play-icon {
+        width: 45px;
+        height: 45px;
+    }
+
+    .category-more-details {
+        padding-top: 15px;
+    }
+
+    .category-more-details .comment-person-div .person-name {
+        font-size: 14px;
+    }
+
+    .header-main {
+        padding-bottom: 30px;
+    }
+
+    .stakeholder-header-row ul li .stakeholder-search {
+        width: 100%;
+    }
+
+    .stakeholder-header-row ul li .btn.add-btn {
+        height: auto;
+        padding: 12px 20px;
+        font-size: 14px;
+        margin-top: 20px;
+    }
+
+    #page-local-stakeholders-index .stakeholder-header-row {
+        padding: 0 0 20px 0;
+    }
+
+    #page-local-stakeholders-index #region-main .col-12.col-sm-12.col-md-12.col-lg-12.col-xl-12 {
+        padding: 0;
+    }
+
+    ul li .stakeholder-search .form-control {
+        width: 100%;
+        padding: 10px 30px 10px 15px;
+        height: 50px;
+        font-size: 12px;
+        line-height: 24px;
+    }
+
+    .stakeholder-header-row ul {
+        text-align: start !important;
+        display: flex;
+        align-items: center;
+    }
+
+    .common-table.table-responsive .table thead tr th:nth-child(1),
+    .common-table.table-responsive .table tbody tr td:nth-child(1) {
+        width: 200px;
+    }
+
+    .stakeholder-header-row {
+        padding: 10px 15px 20px 0;
+    }
+
+    .stakeholder-header-row h1 {
+        font-size: 22px;
+        padding-bottom: 10px;
+    }
+
+    .common-table.table-responsive .table {
+        width: 1150px;
+    }
+
+    .row.back-to-stakeholder {
+        margin: 15px 0;
+    }
+
+    .mobile-m-0 {
+        margin: 0;
+    }
+
+    .add-stakeholder-page .back-to-stakeholder {
+        margin-bottom: 15px;
+    }
+
+    .heading-stakeholder h1 {
+        font-size: 22px;
+        margin-bottom: 5px;
+    }
+
+    .add-stakeholder-row {
+        padding: 20px 0;
+        margin-bottom: 30px;
+    }
+
+    .common-form .form-group label {
+        font-size: 16px;
+        line-height: 27.92px;
+        margin-bottom: 6px;
+    }
+
+    .add-stakeholder-row .common-form-row-inner {
+        height: auto;
+        overflow: initial;
+    }
+
+    .add-stakeholder-row .common-form .form-group .down-icon-dropdown {
+        top: 41px;
+        right: 20px;
+    }
+
+    .course-1 #region-main-box .add-stakeholder-page .row.mx-0>.col-12 {
+        padding: 0 5px;
+    }
+
+    .add-stakeholder-row ul {
+        padding-top: 0;
+    }
+
+    .add-stakeholder-row ul li .btn {
+        width: 100%;
+        height: auto;
+        padding: 10px 35px;
+        font-size: 14px;
+    }
+
+    .add-stakeholder-row h2 {
+        font-size: 18px;
+        margin-bottom: 20px;
+    }
+
+    .add-stakeholder-row .ongoing-on-boarding-row .user-details-div p {
+        font-size: 13px;
+        margin-bottom: 6px;
+    }
+
+    .add-stakeholder-row .ongoing-on-boarding-row .user-details-div h6 {
+        font-size: 14px;
+        margin-bottom: 6px;
+    }
+
+    .add-stakeholder-row .ongoing-on-boarding-row .user-details-div .more-details li {
+        font-size: 12px;
+        margin-bottom: 0;
+        margin-right: 5px;
+    }
+
+    .modal.fade.common-modal-layout#subscription_management .modal-dialog {
+        margin: auto;
+    }
+
+    .modal-content .modal-header .close-btn.btn img {
+        width: 30px;
+    }
+
+    .add-stakeholder-row .ongoing-main-card {
+        height: auto;
+        overflow: initial;
+    }
+
+    .modal.common-modal-layout.common-modal-subscription .modal-dialog {
+        max-width: 90%;
+        width: 100%;
+    }
+
+    .modal.common-modal-layout.common-modal-subscription .modal-dialog .modal-content {
+        padding: 15px;
+    }
+
+    .modal.common-modal-layout.common-modal-subscription .modal-dialog .modal-content .modal-header h1 {
+        font-size: 18px;
+    }
+
+    .modal.common-modal-layout.common-modal-subscription .modal-dialog .modal-content .modal-body .subscription-details .subscription-time ul {
+        padding: 20px 15px;
+        display: flex;
+        align-items: center;
+    }
+
+    .modal.common-modal-layout.common-modal-subscription .modal-dialog .modal-content .modal-header {
+        padding: 15px 10px;
+    }
+
+    .modal.common-modal-layout.common-modal-subscription .modal-dialog .modal-content .modal-body .subscription-details .subscription-time {
+        margin-top: 20px;
+    }
+
+    .modal.common-modal-layout.common-modal-subscription .modal-dialog .modal-content .modal-body {
+        padding: 0;
+    }
+
+    .modal.fade.common-modal-layout#cancel_subscription .modal-dialog .modal-content {
+        width: 100%;
+        padding: 20px;
+    }
+
+    #page-wrapper .modal.fade.common-modal-layout#cancel_subscription .modal-dialog .modal-content .modal-body ul li .btn.modal-footer-btn.no-btn {
+        margin-top: 0;
+    }
+
+    .modal.common-modal-layout.common-modal-subscription .modal-dialog .modal-content .modal-footer {
+        margin-top: 10px;
+    }
+
+    .modal.common-modal-layout.common-modal-subscription .modal-dialog .modal-content .modal-body .subscription-details .subscription-time ul li {
+        font-size: 16px;
+        line-height: normal;
+    }
+
+    .modal.drawer.stakeholder-drawer .modal-dialog {
+        width: 100%;
+        max-width: 96%;
+        padding: 10px;
+        height: auto;
+    }
+
+    .modal.drawer.stakeholder-drawer .modal-dialog .modal-header {
+        padding: 10px;
+    }
+
+    .modal.drawer.stakeholder-drawer .modal-dialog .modal-body .ongoing-completed-tabs-data {
+        width: 100%;
+        padding: 15px;
+    }
+
+    .modal.drawer.stakeholder-drawer .modal-dialog .modal-body .ongoing-completed-tabs-data .tab-content {
+        height: auto;
+        overflow: auto;
+    }
+
+    .modal.drawer.stakeholder-drawer .modal-dialog .modal-body .ongoing-details-right .inner-header-stake {
+        margin-bottom: 15px;
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .modal.drawer.stakeholder-drawer .modal-dialog .modal-body .ongoing-details-right {
+        padding: 20px 12px 20px 0;
+        height: auto;
+        overflow: auto;
+        width: 100%;
+    }
+
+    .modal.drawer.stakeholder-drawer .modal-dialog .modal-body .ongoing-details-right .courses-tag-row {
+        margin-bottom: 15px;
+    }
+
+    .modal.drawer.stakeholder-drawer .modal-dialog .modal-body .ongoing-details-right .courses-tag-row ul li span {
+        font-size: 10px;
+        margin-bottom: 5px;
+        padding: 4px 12px;
+    }
+
+    .modal.drawer.stakeholder-drawer .modal-dialog .modal-body .ongoing-details-right .description-row p {
+        font-size: 13px;
+        line-height: 21px;
+    }
+
+    .modal.drawer.stakeholder-drawer .modal-dialog .modal-body .ongoing-details-right .description-row {
+        margin-bottom: 20px;
+    }
+
+    .progress-status-row h4 {
+        font-size: 18px;
+        line-height: 25.92px;
+        margin-bottom: 12px;
+    }
+
+    .modal.drawer.stakeholder-drawer .modal-dialog .modal-header .close-btn {
+        bottom: auto;
+        right: -10px;
+        top: -10px;
+    }
+
+    .modal.drawer.stakeholder-drawer .modal-dialog .modal-header .close-btn img {
+        height: 40px;
+    }
+
+    #page-local-stakeholders-index #region-main .common-table {
+        padding: 0 !important;
+        height: auto;
+    }
+
+    #page-local-stakeholders-index #region-main .stakeholder-table-data {
+        padding: 0;
+    }
+
+    #page-local-stakeholders-index #page-wrapper .page-container {
+        padding: 0 15px;
+    }
+
+    .add-stakeholder-page .mobile-m-0 .col-lg-6.col-xl-6 {
+        padding: 0;
+    }
+
+    .add-stakeholder-page .stakeholder-header-row .heading-stakeholder {
+        padding: 0;
+    }
+
+    .add-stakeholder-page .add-stakeholder-row .common-form ul {
+        flex-direction: column;
+        margin-top: 10px;
+    }
+
+    .add-stakeholder-row .common-form .form-group .down-icon-dropdown img {
+        width: 25px;
+        height: 25px;
+    }
+
+    .add-stakeholder-page .add-stakeholder-row ul li {
+        width: 100%;
+    }
+
+    .add-stakeholder-page .add-stakeholder-row ul li:first-child {
+        margin-bottom: 15px;
+        margin-right: 0;
+    }
+
+    .add-stakeholder-row .common-form .form-group .form-control {
+        height: auto;
+    }
+
+    .add-stakeholder-row .common-form .form-group .form-control::placeholder {
+        font-size: 16px;
+    }
+
+    .add-stakeholder-row .common-form .form-group {
+        margin-bottom: 10px;
+    }
+
+    .vertical-header .nav-menu .nav-menu-item .nav-menu-item-link .nav-menu-item-icon .count {
+        right: 15px;
+        top: -5px;    
+    }
+
+}
+
+@media only screen and (min-width: 768px) and (max-width: 1200px) {
+    .settings-menu-div .settings-main-inner-card ul li a {
+        height: 50px;
+        font-size: 14px;
+        padding: 10px;
+    }
+
+    .common-table.table-responsive .table {
+        width: 1100px;
+    }
+
+    .stakeholder-header-row h1 {
+        padding-bottom: 15px;
+    }
+
+    .stakeholder-header-row ul {
+        text-align: start !important;
+    }
+
+    .modal.drawer.stakeholder-drawer .modal-dialog {
+        width: 760px;
+        max-width: 760px;
+    }
+
+    .modal.drawer.stakeholder-drawer .modal-dialog .modal-body .ongoing-details-right .inner-header-stake {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .back-to-stakeholder {
+        margin: 15px 0;
+    }
+
+    .mobile-m-0 {
+        margin: 0;
+    }
+
+    .add-stakeholder-row {
+        margin-bottom: 30px;
+    }
+
+    /* .add-stakeholder-row .common-form-row-inner,
+    .add-stakeholder-row .ongoing-main-card {
+        height: auto;
+        overflow: initial;
+    } */
+
+    .settings-menu-div {
+        width: 220px;
+        padding: 15px 10px;
+    }
+
+    .header-main {
+        padding-bottom: 30px;
+    }
+
+    .settings-menu-div .settings-main-inner-card ul li a .details {
+        padding-left: 8px;
+    }
+
+    .settings-details-div {
+        width: calc(100% - 220px);
+        padding-left: 15px;
+    }
+
+    .settings-details-div h1 {
+        font-size: 24px;
+        margin-bottom: 20px;
+    }
+
+    .latest-news-section.latest-news-settings .news-list {
+        flex-wrap: nowrap;
+    }
+
+    .settings-details-div h1 {
+        font-size: 24px;
+        margin-bottom: 20px;
+    }
+
+    .common-form .form-group label {
+        font-size: 18px;
+        margin-bottom: 10px;
+    }
+
+    .common-form .form-group {
+        margin-bottom: 15px;
+    }
+
+    .common-form .form-group .cat label {
+        margin: 0;
+    }
+
+    .common-form .form-group .cat {
+        margin-top: 4px;
+        margin-bottom: 4px;
+    }
+
+    .common-form .form-group .cat label span {
+        font-size: 15px;
+        height: 50px;
+    }
+
+    .award-certificates-row h5 {
+        font-size: 24px;
+        margin-bottom: 15px;
+    }
+
+    .award-certificates-row h6 {
+        font-size: 20px;
+    }
+
+    .award-certificates-row .award-img-div {
+        margin: 15px auto;
+        width: 70px;
+        height: 70px;
+    }
+
+    .award-certificates-row .marks-div {
+        font-size: 16px;
+        margin-bottom: 15px;
+    }
+
+    .award-certificates-row p {
+        font-size: 14px;
+        margin-bottom: 15px;
+    }
+
+    .notifications-list li {
+        font-size: 18px;
+        line-height: 55px;
+    }
+
+    .settings-details-div .subscription-row h4 {
+        font-size: 22px;
+        line-height: 32px;
+        margin-bottom: 15px;
+    }
+
+    .settings-details-div .subscription-row p {
+        font-size: 16px;
+        margin-bottom: 30px;
+    }
+
+    .settings-details-div .subscription-row-premium {
+        padding: 20px 10px;
+        margin-top: 30px;
+    }
+
+    .settings-details-div .subscription-row-premium .premium-header h2 {
+        font-size: 26px;
+    }
+
+    .settings-details-div .subscription-row-premium .premium-header span {
+        font-size: 18px;
+    }
+
+    .settings-details-div .subscription-row-premium .features-col h6 {
+        font-size: 22px;
+        margin-bottom: 20px;
+    }
+
+    .settings-details-div .subscription-row-premium .features-col .feature-details-div {
+        margin-bottom: 15px;
+    }
+
+    .settings-details-div .subscription-row-premium .summary-col h6 {
+        font-size: 22px;
+    }
+
+    .settings-details-div .subscription-row-premium .summary-col ul {
+        padding: 5px 0;
+    }
+
+    .settings-details-div .subscription-row-premium .summary-col ul.grand-total li {
+        font-size: 24px;
+    }
+
+    .modal.common-modal-layout .modal-dialog {
+        margin: 12rem auto;
+    }
+
+    .modal.common-modal-layout .modal-dialog .modal-content .modal-body h4 {
+        font-size: 26px;
+        line-height: 36px;
+    }
+
+    .subscription-row-premium.subscription-row-premium-create {
+        position: relative;
+        right: 0;
+        height: auto;
+        padding: 30px 0;
+        width: 80%;
+        margin-bottom: 30px;
+    }
+
+    .back-to-top a {
+        font-size: 14px;
+    }
+
+    .header-main h1 {
+        font-size: 24px;
+        line-height: 34px;
+        margin-bottom: 10px;
+    }
+
+    .header-main p {
+        font-size: 14px;
+        line-height: 21px;
+    }
+
+    .header-main ul {
+        justify-content: flex-start;
+        margin-top: 15px;
+        width: 100%;
+    }
+
+    .header-main ul li .search-input .form-control {
+        width: 340px;
+        font-size: 14px;
+    }
+
+    .continue-watching-list.continue-watching-row .continue-watching-list-item .watching-info .title {
+        font-size: 18px;
+    }
+
+    .continue-watching-list .continue-watching-list-item.continue-watching-list-item-category .category-img .watching-info ul {
+        margin-top: 6px;
+    }
+
+    .continue-watching-list .continue-watching-list-item.continue-watching-list-item-category .category-img .watching-info ul li {
+        font-size: 14px;
+        line-height: 21px;
+    }
+
+    .continue-watching-list .continue-watching-list-item.continue-watching-list-item-category .category-img .watching-info ul li .time-details {
+        font-size: 14px;
+    }
+
+    .continue-watching-list .continue-watching-list-item.continue-watching-list-item-category .category-img .watching-info ul li span {
+        font-size: 14px;
+    }
+
+    .continue-watching-list .continue-watching-list-item.continue-watching-list-item-category .category-img .watching-info .play-icon {
+        width: 45px;
+        height: 45px;
+    }
+
+    .category-more-details {
+        padding-top: 15px;
+    }
+
+    .category-more-details .comment-person-div .person-name {
+        font-size: 14px;
+    }
+
+}
+
+@media only screen and (min-width: 1024px) and (max-width: 1200px) {
+    .subscription-row-premium.subscription-row-premium-create {
+        width: 100%;
+    }
+
+}
+
+@media only screen and (min-width: 1201px) and (max-width:1400px) {
+    .auth-main-fluid {
+        padding: 15px 12px 30px;
+    }
+
+    .auth-main-fluid .auth-main-card h1 {
+        font-size: 32px;
+        line-height: 24px;
+    }
+
+    .auth-main-fluid .auth-main-card h6 {
+        font-size: 20px;
+        line-height: 25px;
+        margin-bottom: 40px;
+    }
+
+    .common-form .form-group {
+        margin-bottom: 18px;
+    }
+
+    .custom-condition-row .modal-body {
+        padding: 20px 0;
+        height: calc(100vh - 200px);
+        overflow: auto;
+    }
+
+    .settings-details-div h1 {
+        font-size: 26px;
+        margin-bottom: 20px;
+    }
+
+    .common-form .form-group .profile-picture-div.profile-picture-edit {
+        width: 120px;
+        height: 120px;
+    }
+
+    .common-form .form-group .profile-picture-div.profile-picture-edit .upload-btn {
+        right: -10px;
+        width: 40px;
+        height: 40px;
+    }
+
+    .common-form .form-group .profile-picture-div.profile-picture-edit .choose-avatar {
+        width: 125px;
+        height: 35px;
+        margin: auto 0 auto 20px;
+        font-size: 14px;
+    }
+
+    .common-form .form-group label {
+        font-size: 18px;
+        margin-bottom: 10px;
+    }
+
+    .common-form .form-group {
+        margin-bottom: 18px;
+    }
+
+    .common-form .form-group .cat label span {
+        font-size: 14px;
+        height: 50px;
+    }
+
+    .common-form .form-group .cat label {
+        margin-bottom: 0;
+    }
+
+    .common-form .form-group .common-icon-auth-edit {
+        top: 56px;
+    }
+
+    .settings-menu-div .settings-main-inner-card .settings-main-menu ul li a,
+    .settings-menu-div .settings-main-inner-card ul li a {
+        height: 50px;
+        font-size: 16px;
+    }
+
+    .settings-menu-div {
+        width: 250px;
+    }
+
+    .settings-details-div {
+        width: calc(100% - 250px);
+    }
+
+    .notifications-list li {
+        font-size: 20px;
+    }
+
+    .modal.common-modal-layout .modal-dialog .modal-content .modal-body h4 {
+        font-size: 26px;
+        line-height: 36px;
+    }
+
+    .modal.common-modal-layout .modal-dialog .modal-content .modal-body ul li .btn.modal-footer-btn {
+        padding: 10px 14px;
+    }
+
+    .modal.common-modal-layout .modal-dialog .modal-content {
+        padding: 30px;
+    }
+
+    .settings-details-div .subscription-row-premium .premium-header h2 {
+        font-size: 26px;
+        line-height: 36px;
+    }
+
+    .settings-details-div .subscription-row-premium .premium-header span {
+        font-size: 18px;
+        line-height: 28px;
+    }
+
+    .settings-details-div .subscription-row-premium .features-col {
+        margin-top: 5px;
+    }
+
+    .settings-details-div .subscription-row-premium .features-col h6 {
+        font-size: 20px;
+        line-height: 30px;
+        margin-bottom: 15px;
+        padding-top: 10px;
+    }
+
+    .settings-details-div .subscription-row-premium .features-col .feature-details-div {
+        margin-bottom: 8px;
+    }
+
+    .settings-details-div .subscription-row-premium .features-col .feature-details-div .feature-description {
+        font-size: 14px;
+        line-height: 21px;
+    }
+
+    .settings-details-div .subscription-row-premium .summary-col h6 {
+        font-size: 20px;
+        line-height: 30px;
+        padding-bottom: 5px;
+    }
+
+    .settings-details-div .subscription-row-premium .summary-col ul {
+        padding: 5px 0;
+    }
+
+    .settings-details-div .subscription-row-premium .summary-col ul li {
+        font-size: 16px;
+        line-height: 25px;
+    }
+
+    .settings-details-div .subscription-row-premium .summary-col ul.grand-total li {
+        font-size: 20px;
+    }
+
+    .settings-details-div .subscription-row h4 {
+        font-size: 26px;
+        line-height: 36px;
+        margin-bottom: 15px;
+    }
+
+    .settings-details-div .subscription-row p {
+        font-size: 16px;
+        line-height: 24px;
+        margin-bottom: 30px;
+    }
+
+    .award-certificates-row h5 {
+        font-size: 24px;
+        margin-bottom: 15px;
+    }
+
+    .award-certificates-row h6 {
+        font-size: 18px;
+        line-height: 28px;
+    }
+
+    .award-certificates-row .award-img-div {
+        margin: 15px auto;
+    }
+
+    .award-certificates-row .marks-div {
+        font-size: 16px;
+        margin-bottom: 15px;
+    }
+
+    .award-certificates-row p {
+        font-size: 14px;
+        margin-bottom: 15px;
+    }
+
+    .modal.common-modal-layout.choose-avatar-modal .modal-dialog .modal-content .modal-body .header-div-main {
+        height: 65px;
+        padding: 5px 15px;
+    }
+
+    .modal.common-modal-layout.choose-avatar-modal .modal-dialog .modal-content .modal-body .avatar-row-custom {
+        margin: 20px 0;
+        padding: 15px 0 0;
+    }
+
+    .avatar-row-custom ul li .avatar-card {
+        width: 80px;
+        height: 80px;
+    }
+
+    .modal.common-modal-layout .modal-dialog .modal-content .modal-body ul {
+        margin-top: 20px;
+    }
+
+    .section-title {
+        font-weight: 500;
+        font-size: 20px;
+    }
+
+    .continue-watching-list .continue-watching-list-item .watching-info .title {
+        font-size: 14px;
+    }
+
+    section {
+        margin-bottom: 10px;
+    }
+
+    .section-header {
+        padding-bottom: 15px;
+    }
+
+    .favourite-article .favourite-article-list .favourite-article-item .favourite-article-image img {
+        height: 204px;
+        width: 100%;
+    }
+
+    .favourite-article .favourite-article-list .favourite-article-item .article-title {
+        font-size: 16px;
+        padding: 10px 0 0;
+    }
+
+    .favourite-article .favourite-article-list .favourite-article-item .user-name {
+        font-size: 14px;
+    }
+
+    .favourite-article .favourite-article-list .favourite-article-item .icon-wrapper {
+        height: 38px;
+        width: 38px;
+    }
+
+    .news-list .news-list-item .news-image {
+        width: 100px;
+        height: 100px;
+    }
+
+    .news-list .news-list-item .news-title {
+        font-size: 14px;
+    }
+
+    .latest-news-section.latest-news-settings .news-list .news-list-item .news-details {
+        width: 190px;
+    }
+
+    .common-form.common-form-update {
+        padding: 45px 0;
+    }
+
+    .common-form.common-form-update h1 {
+        margin-bottom: 30px;
+    }
+
+    .common-form.common-form-update p {
+        font-size: 20px;
+        margin-bottom: 30px;
+    }
+
+    .common-form .profile-details-heading {
+        font-size: 30px;
+        margin-bottom: 20px;
+    }
+
+    .common-form .request-sent-info-icon {
+        width: 90px;
+        height: 90px;
+    }
+
+    .common-form .request-sent-text {
+        margin-top: 20px;
+        margin-bottom: 20px !important;
+    }
+
+    .common-form .request-sent-description {
+        margin-bottom: 40px;
+    }
+
+    .page-container {
+        padding: 20px 15px 20px 20px;
+    }
+
+    .back-to-top {
+        margin-bottom: 10px;
+    }
+
+    .back-to-top a {
+        font-size: 16px;
+    }
+
+    .header-main h1 {
+        font-size: 28px;
+        line-height: 38px;
+        margin-bottom: 15px;
+    }
+
+    .header-main.header-main-update {
+        padding-bottom: 20px;
+    }
+
+    .header-main {
+        padding-bottom: 45px;
+    }
+
+    .continue-watching-list.continue-watching-row .continue-watching-list-item .watching-info .title {
+        font-size: 20px;
+        line-height: 30px;
+    }
+
+    .continue-watching-list .continue-watching-list-item.continue-watching-list-item-category .category-img .watching-info ul {
+        margin-top: 5px;
+    }
+
+    .continue-watching-list .continue-watching-list-item.continue-watching-list-item-category .category-img .watching-info ul li {
+        font-size: 15px;
+    }
+
+    .continue-watching-list .continue-watching-list-item.continue-watching-list-item-category .category-img .watching-info ul li .time-details {
+        font-size: 14px;
+    }
+
+    .continue-watching-list .continue-watching-list-item.continue-watching-list-item-category .category-img .watching-info ul li span {
+        color: #73DFFF;
+        font-size: 14px;
+    }
+
+    .continue-watching-list .continue-watching-list-item.continue-watching-list-item-category .category-img .watching-info .play-icon {
+        width: 40px;
+        height: 40px;
+        border-radius: 8px;
+    }
+
+    .category-more-details {
+        padding-top: 15px;
+    }
+
+    .continue-watching-list .continue-watching-list-item.continue-watching-list-item-category {
+        padding: 10px;
+    }
+
+}
+
+@media only screen and (min-width: 1401px) and (max-width:1600px) {
+    .auth-main-fluid {
+        padding: 30px 12px 45px;
+    }
+
+    .auth-main-fluid .auth-main-card h1 {
+        line-height: 28px;
+    }
+
+    .auth-main-fluid .auth-main-card h6 {
+        margin-bottom: 45px;
+    }
+
+    #page-local-user-subscriptionrequest #region-main-box .auth-main-fluid .auth-main-card h6 {
+        margin-bottom: 20px;
+    }
+
+    .common-form .form-group {
+        margin-bottom: 20px;
+    }
+}
+
+@media only screen and (max-width: 1281px) {
+    .vertical-header {
+        width: 70px;
+    }
+    .vertical-header .brand-logo img {
+        left: -6px;
+        position: relative;
+    }
+    .vertical-header .userProfileImage img  {
+        height: 46px;
+        width: 46px;
+    }
+    
+    .vertical-header .nav-menu .nav-menu-item .nav-menu-item-link {
+        height: 46px;
+    }
+    .vertical-header .nav-menu .nav-menu-item {
+        /* width: 46px; */
+        margin: auto;
+    }
+    .vertical-header .expand-button-wrapper .expand-button {
+        margin-bottom: 5px;
+    }
+    .vertical-header .expand-button-wrapper .expand-button .expandIcon {
+        width: 26px;
+    }
+    .expand-header.expanded .nav-menu .nav-menu-item {
+        margin: unset;
+    }
+    .expand-header .nav-menu-item .nav-menu-item-link .nav-menu-item-icon svg,
+    .expand-header.expanded .nav-menu-item .nav-menu-item-link .nav-menu-item-icon svg {
+        height: 22px;
+        width: 22px;
+    }
+    .expand-header.expanded .vertical-header .nav-menu-item .nav-menu-item-link .nav-menu-item-icon {
+        padding-right: 30px;
+        display: flex;
+    }
+    .expand-header.expanded .vertical-header .nav-menu-item .nav-menu-item-link {
+        font-size: 16px;
+    }
+    .expand-header.expanded .vertical-header .brand-logo .biglogo img {
+        width: 80%;
+    }
+    .expand-header.expanded .expand-button-wrapper .expandedIcon {
+        width: 26px;
+    }
+    .expand-header.expanded .vertical-header .nav-menu+.userProfileImage {
+        padding-left: 10px;
+    }
+    .quize-page-wrapper .button.primaryButton,
+    .quize-page-wrapper .button.tertiary-button {
+        padding: 14px 30px;
+        font-size: 16px;
+    }
+    .quize-page-wrapper .result-card-list .result-card .result-card-title {
+        font-size: 16px;
+    }
+    #page-mod-videotime-view #writeReview .modal-dialog {
+        margin: 30px auto;
+    }
+    #page-mod-videotime-view #writeReview .modal-dialog .modal-content {
+        padding: 18px;
+    }
+}
+
+@media only screen and (max-width: 1366px) {
+    .vertical-header {
+        width: 70px;
+    }
+    .vertical-header .brand-logo img {
+        left: -6px;
+        position: relative;
+    }
+    .vertical-header .userProfileImage img  {
+        height: 46px;
+        width: 46px;
+    }
+    .vertical-header .nav-menu .nav-menu-item .nav-menu-item-link {
+        height: 46px;
+    }
+    .vertical-header .nav-menu .nav-menu-item {
+        /* width: 46px; */
+        margin: auto;
+    }
+    .vertical-header .expand-button-wrapper .expand-button {
+        margin-bottom: 5px;
+    }
+    .vertical-header .expand-button-wrapper .expand-button .expandIcon {
+        width: 26px;
+    }
+    .expand-header.expanded .nav-menu .nav-menu-item {
+        margin: unset;
+    }
+    .expand-header .nav-menu-item .nav-menu-item-link .nav-menu-item-icon svg,
+    .expand-header.expanded .nav-menu-item .nav-menu-item-link .nav-menu-item-icon svg,
+    .vertical-header .nav-menu .nav-menu-item img {
+        height: 22px;
+        width: 22px;
+    }
+    .expand-header.expanded .vertical-header .nav-menu-item .nav-menu-item-link .nav-menu-item-icon {
+        padding-right: 15px;
+        display: flex;
+    }
+    .expand-header.expanded .vertical-header .nav-menu-item .nav-menu-item-link {
+        font-size: 16px;
+    }
+    .expand-header.expanded .vertical-header .brand-logo .biglogo img {
+        width: 80%;
+    }
+    .expand-header.expanded .expand-button-wrapper .expandedIcon {
+        width: 26px;
+    }
+    .expand-header.expanded .vertical-header .nav-menu+.userProfileImage {
+        padding-left: 10px;
+    }
+ }

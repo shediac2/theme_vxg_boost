@@ -1,0 +1,24 @@
+
+    <div class="col-xxl-4 col-xl-4 col-md-6 col-12">
+                        <h4 class="news-heading">
+                            Latest News
+                        </h4>
+                     
+                        <div class="latest-news">
+                        {{#news}}
+                            <a href="{{{config.wwwroot}}}/local/blog/news-details.php?postid={{{id}}}" class="latest-news-item d-flex">
+                                <img src="{{imageurl}}" alt="News Image" class="news-image" />
+                                <div class="d-flex flex-column pl-3 justify-content-around">
+                                    <h5 class="news-title">
+                                        {{description}}
+                                    </h5>
+                                    <span class="news-date">
+                                    
+                                          {{formattedtime}}
+                                    </span>
+                                </div>
+                            </a>
+                              {{/news}}
+
+                        </div>
+                    </div>

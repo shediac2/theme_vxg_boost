@@ -1,0 +1,267 @@
+
+  <section class="collab-forum-details-page collab-forum">
+                        <div class="section-header">
+                            <h2 class="section-title">
+                               Collaboration Forum
+                            </h2>
+                            <input type="hidden" name="url" class="url" value="{{{config.wwwroot}}}">
+                            <div class="d-flex justify-content-between">
+                                <div class="button-tabs">
+                                    <div class="nav nav-tabs" role="tablist">
+                                        <button class="nav-link active" id="latest" data-bs-toggle="tab"
+                                            data-bs-target="#latest-tab" type="button" role="tab"
+                                            aria-controls="latest-tab" aria-selected="true">Latest</button>
+                                        <button class="nav-link" id="most-popular" data-bs-toggle="tab"
+                                            data-bs-target="#most-popular-tab" type="button" role="tab"
+                                            aria-controls="most-popular-tab" aria-selected="false">Most Popular</button>
+                                    </div>
+                                </div>
+                                {{#dashboard}}
+                                  <a class="text-button" href="{{{config.wwwroot}}}/local/collab_forum/index.php" class="collabview">View</a>
+                                  {{/dashboard}}
+                                  {{^dashboard}}
+                                <div class="add-collab-forum-button">
+                              
+                                    <img src="{{{config.wwwroot}}}/theme/vxg_boost/style/assets/icons/plus_form.svg" alt="plus icon" />
+                                </div>
+                                 {{/dashboard}}
+                            </div>
+                        </div>
+                        <div class="tab-content">
+                          <form id="myForm" method="post" action="{{{config.wwwroot}}}/local/collab_forum/save.php">
+                            <div class="add-collab-forum">
+                                <div class="user-image">
+                                   {{{currentuserprofile}}}
+                                </div>
+                              
+                                <div class="collab-forum-form">
+                                    <div class="form-group">
+                                        <input type="text" aria-label = "required" name ="title" placeholder="Enter Post Title" name="Enter Post Title"
+                                            class="form-control" />
+                                    </div>
+                                    <div class="form-group">
+                                        <textarea name="description" rows="5" placeholder="Enter Description"
+                                            class="form-control"></textarea>
+                                    </div>
+                                    <div class="collab-forum-action">
+                                        <button type="button" onclick="cancelclick()" id="cancel" name="cancel" class="secondaryButton button">
+                                            Cancel
+                                        </button>
+                                        <button type="submit" id="submitButton" name="save"  class="primaryButton button ms-3">
+                                            Post
+                                        </button>
+                                    </div>
+                                    
+                                </div>
+                            </div>
+                            </form>
+                            <div class="tab-pane fade active show" id="latest-tab" role="tabpanel"
+                                aria-labelledby="ongoing">
+                                 <div class="collab-forum-list">
+                                 {{#posts}}
+                              
+                                    <div class="collab-forum-item">
+                                        <div class="collab-forum-item-inner">
+                                            <div class="collab-forum-item-user-info">
+                                                <div class="user-info">
+                                                    <div class="d-flex align-items-center pe-2">
+                                                        <div class="user-image">
+                                                            {{{post_user_profile}}}
+                                                        </div>
+                                                        <h4 class="user-name">{{{post_by_user_full_name}}}</h4>
+                                                    </div>
+                                                    <div class="pt-2 pt-sm-2 pt-md-0">
+                                                        <span class="date-time">{{{post_time}}}</span>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <h5 class="collab-forum-item-title">{{{title}}}</h5>
+                                            <div class="collab-forum-item-description">
+                                              {{{content}}}
+                                            </div>
+                                            <div class="collab-forum-action-wrapper">
+                                                <div class="collab-forum-action">
+                                                <span class="likeimageupdate">
+                                                {{#currentuserpost}}
+                                                 <span class="icon">
+                                                <img src="{{{config.wwwroot}}}/theme/vxg_boost/style/assets/icons/like_bold.svg" alt="">
+                                                </span>
+                                                 {{/currentuserpost}}
+                                                  {{^currentuserpost}}
+                                                 <span class="icon like-button" data-postid="{{{id}}}" data-userid="{{{userid}}}">
+                                                    <img src="{{{config.wwwroot}}}/theme/vxg_boost/style/assets/icons/linear_like.svg" alt="likeIcon" />
+                                                 </span>
+                                                  {{/currentuserpost}}
+                                                  </span>
+                                                    <span class="count">{{{likecount}}}</span>
+                                                </div>
+                                                <div class="collab-forum-action comments">
+                                                    <span class="icon"><img src="{{{config.wwwroot}}}/theme/vxg_boost/style/assets/icons/message.svg"
+                                                            alt="likeIcon" /></span>
+                                                            <span class="icon hide"><img src="{{{config.wwwroot}}}/theme/vxg_boost/style/assets/icons/message_bold.svg"
+                                                                alt="commentIcon" /></span>
+                                                    <span class="count show-comment-item">Show Comments (<span class="commentincrease-{{{id}}}">{{{commentcount}}}</span>)</span>
+                                                    <span class="count hide-comment-item d-none">Hide Comments (<span class="commentincrease-{{{id}}}">{{{commentcount}}}</span>)</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="comments-wrapper">
+                                            <div class="comments-item-list" id="comment-update-{{{id}}}">
+                                            {{#comments}}
+                                                <div class="comments-item">
+                                            
+                                                    <div class="d-flex">
+                                                        <div class="user-image">
+                                                           {{{comment_user_profile}}}
+                                                        </div>
+                                                        <div class="comments-message">
+                                                            <span class="user-name">{{{post_by_user_full_name}}}  {{#loginuserposted}} (You) {{/loginuserposted}}</span>
+                                                            <span class="comment">
+                                                               {{{comment}}}
+                                                            </span>
+                                                        </div>
+                                                    </div>
+                                                    <div class="date-time">
+                                                       {{{comment_time}}}
+                                                    </div>
+                                                </div>
+                                         {{/comments}}
+                                         {{^comments}} 
+                                         <p class="text-center no-comment justify-content d-flex nocomment-{{{id}}}" style="align-items:center; height:300px; justify-content:center" >No comments available</p>
+                                         {{/comments}}
+                                            </div>
+                                            <div class="input-message-type">
+                                            
+                                                <input type="text" data-id = "{{{id}}}"  class="input-message postcomment-{{{id}}}"
+                                                    placeholder="Write your comment" />
+                                                <div class="messageSendIconWrapper" onclick="sendcomment({{{id}}})">
+                                                    <img src="{{{config.wwwroot}}}/theme/vxg_boost/style/assets/icons/sendMessageIcon.svg"
+                                                        class="messageSendIcon" alt="Send Message Icon" />
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                            
+                                 
+                                
+                                {{/posts}}
+                                {{^posts}}
+                                     <div class="empty-screen">
+                            <img src="{{{comfig.wwwroot}}}/theme/vxg_boost/style/assets/images/no-ongoing-courses.png" alt="Empty Screen Image" />
+                            <p>No posts to show</p>
+                        </div>
+                                 {{/posts}}
+                                </div>
+                            </div>
+                            <div class="tab-pane fade " id="most-popular-tab" role="tabpanel"
+                                aria-labelledby="completed">
+                                <div class="collab-forum-list">
+                                    {{#popularcomment}}
+                              
+                                    <div class="collab-forum-item">
+                                        <div class="collab-forum-item-inner">
+                                            <div class="collab-forum-item-user-info">
+                                                <div class="user-info">
+                                                    <div class="d-flex align-items-center pe-2">
+                                                        <div class="user-image">
+                                                            {{{post_user_profile}}}
+                                                        </div>
+                                                        <h4 class="user-name">{{{post_by_user_full_name}}}</h4>
+                                                    </div>
+                                                    <div class="pt-2 pt-sm-2 pt-md-0">
+                                                        <span class="date-time">{{{post_time}}}</span>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <h5 class="collab-forum-item-title">{{{title}}}</h5>
+                                            <div class="collab-forum-item-description">
+                                              {{{content}}}
+                                            </div>
+                                            <div class="collab-forum-action-wrapper">
+                                                <div class="collab-forum-action">
+                                                       <span class="likeimageupdate">
+                                                {{#currentuserpost}}
+                                                 <span class="icon">
+                                                <img src="{{{config.wwwroot}}}/theme/vxg_boost/style/assets/icons/like_bold.svg" alt="">
+                                                </span>
+                                                 {{/currentuserpost}}
+                                                  {{^currentuserpost}}
+                                                 <span class="icon like-button" data-postid="{{{id}}}" data-userid="{{{userid}}}">
+                                                    <img src="{{{config.wwwroot}}}/theme/vxg_boost/style/assets/icons/linear_like.svg" alt="likeIcon" />
+                                                 </span>
+                                                  {{/currentuserpost}}
+                                                  </span>
+                                                    <span class="count">{{{likecount}}}</span>
+                                                </div>
+                                                <div class="collab-forum-action comments">
+                                                    <span class="icon"><img src="{{{config.wwwroot}}}/theme/vxg_boost/style/assets/icons/message.svg"
+                                                            alt="likeIcon" /></span>
+                                                            <span class="icon hide"><img src="{{{config.wwwroot}}}/theme/vxg_boost/style/assets/icons/message_bold.svg"
+                                                                alt="commentIcon" /></span>
+                                                    <span class="count show-comment-item">Show Comments (<span class="commentincrease-{{{id}}}">{{{commentcount}}}</span>)</span>
+                                                    <span class="count hide-comment-item d-none">Hide Comments </span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="comments-wrapper">
+                                            <div class="comments-item-list">
+                                            {{#comments}}
+                                                <div class="comments-item">
+                                            
+                                                    <div class="d-flex">
+                                                        <div class="user-image">
+                                                           {{{comment_user_profile}}}
+                                                        </div>
+                                                        <div class="comments-message">
+                                                            <span class="user-name">{{{post_by_user_full_name}}} </span>
+                                                            <span class="comment">
+                                                               {{{comment}}}
+                                                            </span>
+                                                        </div>
+                                                    </div>
+                                                    <div class="date-time">
+                                                       {{{comment_time}}}
+                                                    </div>
+                                                </div>
+                                         {{/comments}}
+                                            </div>
+                                            <div class="input-message-type">
+                                            
+                                                <input type="text" data-id = "{{{id}}}"  class="input-message postcomment-{{{id}}}"
+                                                    placeholder="Write your comment" />
+                                                <div class="messageSendIconWrapper" onclick="sendcomment({{{id}}})">
+                                                    <img src="{{{config.wwwroot}}}/theme/vxg_boost/style/assets/icons/sendMessageIcon.svg"
+                                                        class="messageSendIcon" alt="Send Message Icon" />
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                            
+                                 
+                                
+                                {{/popularcomment}}
+                               {{^popularcomment}}
+                                     <div class="empty-screen">
+                            <img src="{{{comfig.wwwroot}}}/theme/vxg_boost/style/assets/images/no-ongoing-courses.png" alt="Empty Screen Image" />
+                            <p>No posts to show</p>
+                        </div>
+                                 {{/popularcomment}}
+                                </div>
+                            </div>
+                    </section>
+
+         {{#js}}
+         const pageElement = document.getElementById('page-local-collab_forum-index');
+           const indexpageElement = document.getElementById('page-my-index');
+            if (pageElement) {
+                pageElement.classList.add('collab-forum-details-page');
+            } 
+    
+        // Select all elements with the class 'collab-forum'
+            const collabForumElements = document.querySelectorAll('.collab-forum');
+            // Remove the class from each element
+            collabForumElements.forEach(element => {
+                element.classList.remove('collab-forum-details-page');
+            });
+
+         {{/js}}      

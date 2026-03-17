@@ -1,0 +1,42 @@
+<div class="row">
+    <div class="col-12">
+        <div class="quize-page-wrapper">
+            <h2 class="quize-heading">
+                <img src="{{{config.wwwroot}}}/theme/yourtheme/pix/Quiz.svg" alt="Quiz Icon" /> {{quiz_name}}
+            </h2>
+            <div class="quize-timer">
+                <div>
+                    <h4 class="course-name">
+                        Course: {{coursename}}
+                    </h4>
+                    <h3 class="lesson-name">
+                        Lesson: {{lessonname}}
+                    </h3>
+                </div>
+                <button class="quize-button">
+                    <img src="{{{config.wwwroot}}}/theme/yourtheme/pix/quize-start-icon.svg" alt="Quize start icon" />
+                    {{quiz_time}}
+                </button>
+            </div>
+            <div class="instructions">
+                <h4 class="instructions-heading">
+                    Instructions:
+                </h4>
+                <div class="instructions-list">
+                    {{#instructions}}
+                    <div class="instructions-list-item">
+                        <div class="trangel"></div>
+                        <div class="instructions-number">{{number}}</div>
+                        <div class="instructions-title">{{text}}</div>
+                    </div>
+                    {{/instructions}}
+                </div>
+            </div>
+            <a href="{{start_test_url}}">
+                <button class="button primaryButton mt-sm-5 mt-3">
+                    Start Test
+                </button>
+            </a>
+        </div>
+    </div>
+</div>

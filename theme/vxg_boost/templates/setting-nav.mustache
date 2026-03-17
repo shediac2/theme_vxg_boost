@@ -1,0 +1,215 @@
+    <div class="settings-menu-div">
+                <div class="settings-main-inner-card">
+                    <div class="settings-main-menu">
+                        <ul class="list-inline mb-0">
+                        {{^navdisabled}}
+                            <li>
+                                <a  class="{{#updateprofile}} active{{/updateprofile}}" href="{{{config.wwwroot}}}/local/user/update_profile.php">
+                                    <div class="icon-div">
+                                        <img src="{{{config.wwwroot}}}/theme/vxg_boost/style/assets/icons/settings/edit-icon-white.svg" alt=""
+                                             class="img-fluid icon-white"/>
+                                    </div>
+                                    <div class="details">
+                                        Edit Profile
+                                    </div>
+                                </a>
+                            </li>
+                            {{^supervisior}}
+                            <li>
+                                <a class="{{#favitems}} active{{/favitems}}" href='{{{config.wwwroot}}}/local/favorite_items/index.php'>
+                                    <div class="icon-div">
+                                        <img src="{{{config.wwwroot}}}/theme/vxg_boost/style/assets/icons/settings/favourited-content-icon.svg" alt=""
+                                             class="img-fluid icon-white"/>
+                                    </div>
+                                    <div class="details">
+                                        Favorites
+                                    </div>
+                                </a>
+                            </li>
+                             {{/supervisior}}
+                            <li>
+                                <a class="{{#awards}} active{{/awards}}" href="{{{config.wwwroot}}}/local/user/awards-certificates.php">
+                                    <div class="icon-div">
+                                        <img src="{{{config.wwwroot}}}/theme/vxg_boost/style/assets/icons/settings/awards-certificates-icon.svg" alt=""
+                                             class="img-fluid icon-white"/>
+                                    </div>
+                                    <div class="details">
+                                        Awards & Certificates
+                                    </div>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="{{{config.wwwroot}}}/login/change_password.php" class="{{#updatepassword}} active{{/updatepassword}}">
+                                    <div class="icon-div">
+                                        <img src="{{{config.wwwroot}}}/theme/vxg_boost/style/assets/icons/settings/change-password-icon.svg" alt=""
+                                             class="img-fluid icon-white"/>
+                                    </div>
+                                    <div class="details">
+                                        Change Password
+                                    </div>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="{{{config.wwwroot}}}/local/user/notifications.php" class="{{#is_active_message}}active{{/is_active_message}}">
+                                    <div class="icon-div">
+                                        <img src="{{{config.wwwroot}}}/theme/vxg_boost/style/assets/icons/settings/notifications-icon.svg" alt=""
+                                             class="img-fluid icon-white"/>
+                                    </div>
+                                    <div class="details">
+                                        Notifications
+                                    </div>
+                                </a>
+                            </li>
+                           {{/navdisabled}}
+                             {{^supervisior}}
+                               
+                            <li>
+                                <a href="{{{config.wwwroot}}}/local/stakeholders/subscriptions.php" class="{{#subscription}} active{{/subscription}}">
+                                    <div class="icon-div">
+                                        <img src="{{{config.wwwroot}}}/theme/vxg_boost/style/assets/icons/settings/manage-subscription-icon.svg" alt=""
+                                             class="img-fluid icon-white"/>
+                                    </div>
+                                    <div class="details">
+                                        Subscription
+                                    </div>
+                                </a>
+                            </li>
+                             {{/supervisior}}
+                            {{^ navdisabled}}
+                            {{#supervisior}}
+                            <li>
+                                <a class="{{#help}} active{{/help}}" href="{{{config.wwwroot}}}/local/user/help-support.php">
+                                    <div class="icon-div">
+                                    <img src="{{{config.wwwroot}}}/theme/vxg_boost/style/assets/icons/settings/help-support-white.svg" alt="help-support-white"
+                                             class="img-fluid icon-white"/>
+                                    </div>
+                                    <div class="details">
+                                        Help & Support
+                                    </div>
+                                </a>
+                            </li>
+                            {{/supervisior}}
+                            <li>
+                                <a class="{{#terms}} active{{/terms}}" href="{{{config.wwwroot}}}/local/pages/?id=2">
+                                    <div class="icon-div">
+                                        <img style="        filter: grayscale(1);" src="{{{config.wwwroot}}}/theme/vxg_boost/style/assets/icons/settings/terms-and-condition-icon.svg" alt=""
+                                             class="img-fluid icon-white"/>
+                                    </div>
+                                    <div class="details">
+                                        Terms & Conditions
+                                    </div>
+                                </a>
+                            </li>
+                            <li>
+                                <a class="{{#privacy}} active{{/privacy}}" href="{{{config.wwwroot}}}/local/pages/privacy-policy.php">
+                                    <div class="icon-div">
+                                        <img src="{{{config.wwwroot}}}/theme/vxg_boost/style/assets/icons/settings/privacy-policy-icon.svg" alt=""
+                                             class="img-fluid icon-white"/>
+                                    </div>
+                                    <div class="details">
+                                        Privacy Policy
+                                    </div>
+                                </a>
+                            </li>
+                       {{/navdisabled}}
+                        </ul>
+                    </div>
+
+                    <div class="settings-footer-menu">
+                        <ul class="list-inline mb-0">
+                            <li>
+                                <a data-bs-toggle="modal" data-bs-target="#logoutModal" href="javascript:void(0)">
+                                    <div class="icon-div">
+                                        <img src="{{{config.wwwroot}}}/theme/vxg_boost/style/assets/icons/settings/logout-icon.svg" alt=""
+                                             class="img-fluid icon-white"/>
+                                    </div>
+                                    <div class="details">
+                                        Logout
+                                    </div>
+                                </a>
+                            </li>
+                            {{^supervisior}}
+                            <li>
+                                <a data-bs-toggle="modal" data-bs-target="#deleteModal" href="javascript:void(0)">
+                                    <div class="icon-div">
+                                        <img src="{{{config.wwwroot}}}/theme/vxg_boost/style/assets/icons/settings/delete-icon.svg" alt=""
+                                             class="img-fluid icon-white"/>
+                                    </div>
+                                    <div class="details">
+                                        Delete Account
+                                    </div>
+                                </a>
+                            </li>
+                            {{/supervisior}}
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <!-- LOGOUT MODAL -->
+<div class="modal fade common-modal-layout" id="logoutModal">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <!-- Modal body -->
+            <div class="modal-body">
+                <div class="icon-layout-modal d-flex align-items-center justify-content-center">
+                    <img src="{{{config.wwwroot}}}/theme/vxg_boost/style/assets/icons/info-icon-modal.svg" alt="" class="img-fluid"/>
+                </div>
+                <h4>Are you sure you want to Logout?</h4>
+                <ul class="list-inline mb-0">
+                    <li class="list-inline-item">
+                    <form method="post" action ="{{{config.wwwroot}}}/login/logout.php" >
+                    <input type="hidden" name="sesskey" value="{{{sesskey}}}">
+                    <button type="submit" name="logout" class="btn modal-footer-btn no-btn">Yes</button>
+                    </form>
+                    </li>
+                    <li class="list-inline-item">
+                        <button data-bs-dismiss="modal" class="btn modal-footer-btn yes-btn">No</button>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="modal fade common-modal-layout" id="deleteModal">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <!-- Modal body -->
+            <div class="modal-body">
+                <div class="icon-layout-modal d-flex align-items-center justify-content-center">
+                    <img src="{{{config.wwwroot}}}/theme/vxg_boost/style/assets/icons/info-icon-modal.svg" alt="" class="img-fluid"/>
+                </div>
+                <h4>Are you sure you want to Delete this account?</h4>
+                <ul class="list-inline mb-0">
+                    <li class="list-inline-item">
+                    <form method="post" action ="{{{config.wwwroot}}}/local/user/delete.php" >
+                    <input type="hidden" name="sesskey" value="{{{sesskey}}}">
+                    <button type="submit" name="logout" class="btn modal-footer-btn no-btn">Yes</button>
+                    </form>
+                    </li>
+                    <li class="list-inline-item">
+                        <button data-bs-dismiss="modal" class="btn modal-footer-btn yes-btn">No</button>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="modal fade common-modal-layout" id="subsModal">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <!-- Modal body -->
+            <div class="modal-body">
+                <div class="icon-layout-modal d-flex align-items-center justify-content-center">
+                    <img src="{{{config.wwwroot}}}/theme/vxg_boost/style/assets/icons/info-icon-modal.svg" alt="" class="img-fluid"/>
+                </div>
+                <h4>Renewal Requested</h4>
+                <p>Please wait while the supervisior processes your request</p>
+                <ul class="list-inline mb-0">
+                    <li class="list-inline-item">       
+                    <button type="button" id="renewalok" class="btn modal-footer-btn yes-btn" data-bs-dismiss="modal">Okay</button>  
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>

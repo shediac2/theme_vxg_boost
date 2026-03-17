@@ -1,0 +1,86 @@
+// Variables
+$primaryColor: #0085FF;
+$secondaryColor: #FF3C78;
+$tertiaryColor: #000C3E;
+
+$textBaseColor: #000000;
+$whiteColor: #fff;
+$greyTextColor: #909090;
+$highlightTextColor: linear-gradient(90deg, #158FFF 64.71%, #73DFFF 81.52%);
+
+$sectionBgColor: linear-gradient(180deg, #000000 0%, #000C3E 100%);
+$sectionColor: #E7EBEE;
+
+$inputBorderColor: #E2E2E2;
+$inputPlaceholderColor: #BDBDBD;
+
+$primaryButtonBgColor: #73DFFF;
+$primaryButtonShadow: 0px 1.24px 3.15px 0px #000C3E04,
+    0px 5.46px 6.52px 0px #3734A907,
+    0px 13.4px 13px 0px #000C3E09,
+    0px 25.81px 25.48px 0px #3734A90B,
+    0px 43.43px 46.85px 0px #000C3E0E,
+    0px 67px 80px 0px #3734A912;
+$secondaryButtonShadow: 0px 1.24px 3.15px 0px #000C3E04,
+    0px 5.46px 6.52px 0px #3734A907,
+    0px 13.4px 13px 0px #000C3E09,
+    0px 25.81px 25.48px 0px #3734A90B,
+    0px 43.43px 46.85px 0px #000C3E0E,
+    0px 67px 80px 0px #3734A912;
+
+$overlayColor: rgba(0, 0, 0, 0.5);
+$navLinkColor: #73DFFF;
+$sideBarBgColor: #19222E;
+$sideBarMenuLinkColor: #7F7F7F;
+$sideBarHeaderBgColor: linear-gradient(180deg, #0B1521 0%, #060F1B 100%);
+
+$headerBgColor: #0a1328;
+
+$bannerHeadingColor: linear-gradient(90deg, #73DFFF 22.04%, #0094FF 100%);
+$bannerTextColor: #CACACA;
+$bannerBottomBgColor: linear-gradient(0deg, #060608 22.5%, rgba(6, 6, 8, 0.75) 64.5%, rgba(0, 0, 0, 0) 100%);
+$bannerBoxShadow: 0px 25px 250px 0px #000C3E4A;
+
+$newsItemBorderColor: #FFFFFF26;
+$newsBgColor: #161d2b;
+$newsScrollbarColor: #232E33;
+
+$borderColor:#D7D7D7;
+
+$sliderArrowShadowColor: 0px 26px 47.4px 0px #0000001C;
+
+$whyChooseDojoShadowColor: 0px 28px 133.1px 0px #B3C7DA;
+$dojoShadowColor: 0px 28px 133.1px 0px #B3C7DA;
+$newsletterTeamEventsTextColor: #0051B1;
+$newsletterTeamEventsShadowColor: 0px 26px 47.4px 0px #0051B136;
+$newsletterStartPerformerTextColor: #FF3C78;
+$newsletterStartPerformerShadowColor: 0px 26px 47.4px 0px #FF3C782E;
+$newsletterDojoMentionsTextColor: #000A17;
+$newsletterDojoMentionsShadowColor: 0px 26px 47.4px 0px #00000026;
+
+$teamMemberNameTextColor: #0055A3;
+$teamMemberDesignationTextColor: #002F5A;
+$teamMemberCartBgColor: linear-gradient(90deg, #C9DBE4 0%, #FFFFFF 100%);
+
+$videoContentBgColor: linear-gradient(180deg, #000000 0%, #000D37 33.5%, #000D37 62%, #000000 100%);
+$videoContentHeadingColor: linear-gradient(270deg, #FFB800 0%, #FF7A00 100%);
+$videoTagBgColor: linear-gradient(270deg, #FFB600 0%, #FF7C00 100%);
+$videoContentBorderColor: linear-gradient(248.9deg, #FF8A00 29.18%, #FFE600 51.94%, #FF3D00 74.71%, #FFB800 97.47%);
+$videoContentBoxShadow: 0px 25px 250px -50px #000C3E4A;
+
+$faqHeadingTextColor: #1A1A1A;
+$faqHeadingColor: linear-gradient(90deg, #0047FF 2.35%, #00C2FF 78.34%);
+
+$footerHeadingColor: #8c8c8c;
+
+$primaryRegularFont: 'OpenSans-Regular', sans-serif;
+$primaryMediumFont: 'OpenSans-Medium', sans-serif;
+$primaryBoldFont: 'OpenSans-Bold', sans-serif;
+$secondaryRegularFont: 'SegoeUI-Regular', sans-serif;
+$secondaryBoldFont: 'SegoeUI-Bold', sans-serif;
+$tertiaryRegularFont: 'Poppins-Regular', sans-serif;
+$tertiaryMediumFont: 'Poppins-Medium', sans-serif;
+$tertiaryBoldFont: 'Poppins-Bold', sans-serif;
+$tertiarySamiBoldFont: 'Poppins-SemiBold', sans-serif;
+
+// background: radial-gradient(50% 66.49% at 50% 50%, rgba(255, 255, 255, 0) 0%, #3E99ED 100%);

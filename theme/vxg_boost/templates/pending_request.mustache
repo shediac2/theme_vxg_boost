@@ -1,0 +1,70 @@
+{{> theme_vxg_boost/head }}
+
+<body {{{ bodyattributes }}}>
+
+<div id="page-wrapper">
+
+    {{{ output.standard_top_of_body_html }}}
+
+    <div id="page" class="container-fluid mt-0">
+        <div id="page-content" class="row">
+            <div id="region-main-box" class="col-12">
+                <div class="container-fluid auth-main-fluid position-relative">
+                    <div class="container position-relative">
+    <div class="row">
+        <div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-12 mx-auto auth-main-card auth-main-card-profile">
+            <div class="row">
+                <div class="col-12">
+                            <a href="{{{ config.wwwroot }}}" class="navbar-brand custom-logo-auth aabtn {{# output.should_display_navbar_logo }}has-logo{{/ output.should_display_navbar_logo }}
+            {{^ output.should_display_navbar_logo }}
+                d-none d-sm-inline
+            {{/ output.should_display_navbar_logo }}
+                ">
+            {{# output.should_display_navbar_logo }}
+                <span class="logo d-none d-sm-inline">
+                    <img src="{{{config.wwwroot}}}/theme/vxg_boost/style/assets/images/ASI-Education-Pro-Favicon.png" alt="{{sitename}}">
+                </span>
+            {{/ output.should_display_navbar_logo }}
+           
+        </a>
+                    <form class="common-form">
+                        <div class="row">
+                            <div class="col-12 col-sm-10 col-lg-8 col-xl-8 col-md-7 mx-auto">
+                                <h5 class="profile-details-heading text-center">Join our Government Member
+                                    Community</h5>
+                                <div class="request-sent-info-icon">
+                                    <img src="../../theme/vxg_boost/style/assets/icons/info-icon-modal.svg" alt="" class="img-fluid"/>
+                                </div>
+                                <h6 class="request-sent-text">Subscription Request Sent!</h6>
+
+                                <p class="request-sent-description">You will receive an Email of your membership
+                                    status via the email address provided</p>
+                            </div>
+                            <div class="form-group col-12 col-sm-10 col-lg-8 col-xl-8 col-md-7 mx-auto">
+                                <a href="{{{logouturl}}}" type="button" class="auth-common-btn btn">Okay</a>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+</body>
+</html>
+{{#js}}
+require(['theme_boost/loader']);
+require(['theme_boost/drawer'], function(mod) {
+    mod.init();
+});
+
+   
+  
+{{/js}}

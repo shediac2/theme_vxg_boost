@@ -1,0 +1,93 @@
+{{> theme_vxg_boost/head }}
+
+<body {{{ bodyattributes }}}>
+
+<div id="page-wrapper">
+
+    {{{ output.standard_top_of_body_html }}}
+
+    <div id="page" class="container-fluid mt-0">
+        <div id="page-content" class="row">
+            <div id="region-main-box" class="col-12">
+<div class="container-fluid auth-main-fluid">
+    <div class="container position-relative">
+        <a href="{{{ config.wwwroot }}}/local/user/forgetpassword.php" class="back-btn btn d-flex align-items-center justify-content-center rounded-circle p-0">
+            <img src="../../theme/vxg_boost/style/assets/icons/prev_arrow.svg" alt="" class="img-fluid"/>
+        </a>
+        <div class="row">
+            <div class="col-12 col-sm-10 col-md-6 col-lg-4 col-xl-4 mx-auto auth-main-card">
+                <div class="row">
+                    <div class="col-12">
+                                           <a href="{{{ config.wwwroot }}}" class="navbar-brand custom-logo-auth aabtn {{# output.should_display_navbar_logo }}has-logo{{/ output.should_display_navbar_logo }}
+            {{^ output.should_display_navbar_logo }}
+                d-none d-sm-inline
+            {{/ output.should_display_navbar_logo }}
+                ">
+            {{# output.should_display_navbar_logo }}
+                <span class="logo d-none d-sm-inline">
+                    <img src="{{output.get_compact_logo_url}}" alt="{{sitename}}">
+                </span>
+            {{/ output.should_display_navbar_logo }}
+           
+
+        </a>
+        
+{{#message_output}} 
+{{{message_output}}}
+{{/message_output}}
+
+                        <h1>Enter OTP</h1>
+                        <h6>Enter the OTP that sent to your registered Email Id</h6>
+                        <form method="post" action="{{{ config.wwwroot }}}/local/user/otp.php" id="myForm" class="common-form">
+                               <div class="row">
+                                <div class="col-12 form-group">
+                                    <ul class="list-inline mb-0 text-center">
+                                        <li class="list-inline-item">
+                                            <input type="text" max="1" min="1" name="otp1"  aria-label="required" class="form-control otp-input " id="otp1" autofocus/>
+                                        </li>
+                                        <li class="list-inline-item">
+                                            <input type="text" max="1" min="1" name="otp2"  aria-label="required" class="form-control otp-input" id="otp2"/>
+                                        </li>
+                                        <li class="list-inline-item">
+                                            <input type="text" max="1" min="1" name="otp3"   aria-label="required" class="form-control otp-input" id="otp3"/>
+                                        </li>
+                                        <li class="list-inline-item">
+                                            <input type="text" max="1" min="1" name ="otp4"   aria-label="required" class="form-control otp-input" id="otp4"/>
+                                        </li>
+                                        <li class="list-inline-item">
+                                            <input type="text" max="1" min="1" name="otp5"   aria-label="required" class="form-control otp-input" id="otp5"/>
+                                        </li>
+                                        <li class="list-inline-item">
+                                            <input type="text" max="1" min="1" name="otp6"  aria-label="required" class="form-control otp-input" id="otp6"/>
+                                        </li>
+                                    </ul>
+                                </div>
+                                <div class="form-group col-12">
+                                    <button type="submit"  class="auth-common-btn btn" id="submitButton" disabled name="verifyotp">Submit</button>
+                                    <p class="dont-receive-password">Didn’t receive password? <b>Resend 00:30</b></p>
+                                </div>
+                                <div class="col-12">
+                                    <p class="mb-0">
+                                        Back to? <a href="{{{ config.wwwroot }}}/login.index.php?type=user">Sign In</a>
+                                    </p>
+                                </div>
+
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+         </div>
+        </div>
+    </div>
+
+</div>
+
+</body>
+</html>
+{{#js}}
+require(['theme_boost/loader']);
+{{/js}}

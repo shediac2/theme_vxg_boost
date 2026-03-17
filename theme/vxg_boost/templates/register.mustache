@@ -1,0 +1,148 @@
+{{> theme_vxg_boost/head }}
+
+<body {{{ bodyattributes }}}>
+
+<div id="page-wrapper">
+
+    {{{ output.standard_top_of_body_html }}}
+
+    <div id="page" class="container-fluid mt-0">
+        <div id="page-content" class="row">
+            <div id="region-main-box" class="col-12">
+<div class="container-fluid auth-main-fluid">
+    <div class="container position-relative">
+        <a href="{{{ config.wwwroot }}}/login/index.php?type=user" class="back-btn btn d-flex align-items-center justify-content-center rounded-circle p-0">
+            <img src="../../theme/vxg_boost/style/assets/icons/prev_arrow.svg" alt="" class="img-fluid"/>
+        </a>
+        <div class="row">
+            <div class="col-12 col-sm-10 col-md-6 col-lg-4 col-xl-4 mx-auto auth-main-card">
+                <div class="row">
+                    <div class="col-12">
+                                           <a href="{{{ config.wwwroot }}}" class="navbar-brand custom-logo-auth aabtn {{# output.should_display_navbar_logo }}has-logo{{/ output.should_display_navbar_logo }}
+            {{^ output.should_display_navbar_logo }}
+                d-none d-sm-inline
+            {{/ output.should_display_navbar_logo }}
+                ">
+            {{# output.should_display_navbar_logo }}
+                <span class="logo d-none d-sm-inline">
+                  <img src="{{{config.wwwroot}}}/theme/vxg_boost/style/assets/images/ASI-Education-Pro-Favicon.png" alt="{{sitename}}">
+                </span>
+            {{/ output.should_display_navbar_logo }}
+           
+
+        </a>
+        
+{{#message_output}} 
+{{{message_output}}}
+{{/message_output}}
+
+
+                        <h1>Welcome</h1>
+                        <h6>Create a new account</h6>
+                           <form method="post" action="{{{config.wwwroot}}}/local/user/register.php" id="myForm" class="common-form">
+                            <div class="row">
+                                <div class="col-12 form-group">
+                                    <input name="email" type="text" id="email_input" aria-label="required" class="form-control {{#email}} {{^errors.email}} active {{/errors.email}} {{/email}} {{#errors.email}} active error-pass {{/errors.email}}"
+                                           placeholder="Enter Email" {{#email}} value="{{{email}}}" {{/email}}/>
+                                    <div class="common-icon-auth-left">
+                                        <img src="{{{config.wwwroot}}}/theme/vxg_boost/style/assets/icons/mail.svg" alt=""
+                                             class="img-fluid primary-icon mail-icon" {{#errors.email}} error-img {{/errors.email}}/>
+                                        <img src="{{{config.wwwroot}}}/theme/vxg_boost/style/assets/icons/mail-icon-gray.svg" alt=""
+                                             class="img-fluid gray-icon mail-icon {{#errors.email}} error-img {{/errors.email}}" />
+                                    </div>
+                                        <span id="emailError" class="error-message"></span>
+                                    {{#errors.email}}
+                                        {{#errors.email}}
+                                            <span class="error-message" >{{.}}</span>
+                                        {{/errors.email}}
+                                    {{/errors.email}}
+                                                                    </div>
+                                <div class="col-12 form-group">
+                                    <input name="password" type="password" id="password" aria-label="required"
+                                           class="form-control {{#password}}  {{^errors.password}} active {{/errors.password}} {{/password}} {{#errors.password}}active error-pass {{/errors.password}}" {{#password}} value="{{{password}}}" {{/password}}
+                                           placeholder="Enter Password" />
+                                    <div class="common-icon-auth-left">
+                                        <img src="{{{config.wwwroot}}}/theme/vxg_boost/style/assets/icons/lock.svg" alt="" class="img-fluid primary-icon {{#errors.password}} error-img {{/errors.password}}"/>
+                                        <img src="{{{config.wwwroot}}}/theme/vxg_boost/style/assets/icons/lock-icon-gray.svg" alt="" class="img-fluid gray-icon {{#errors.password}} error-img {{/errors.password}}"/>
+                                    </div>
+                                    <div class="common-icon-auth-right togglePassword">
+                                        <img id="eyeShow" src="{{{config.wwwroot}}}/theme/vxg_boost/style/assets/icons/eye.svg" alt="Show" class=" d-none img-fluid primary-icon eye-icon show {{#errors.password}} error-img {{/errors.password}}"/>
+                                        <img id="eyeShowGray" src="{{{config.wwwroot}}}/theme/vxg_boost/style/assets/icons/eye-icon-gray.svg"alt="Show Gray" class=" d-none img-fluid gray-icon show {{#errors.password}} error-img {{/errors.password}}"/>
+                                         <img id="eyeHide" src="{{{config.wwwroot}}}/theme/vxg_boost/style/assets/icons/eye_off.svg" alt="Hide" class="img-fluid primary-icon eye-icon {{#errors.password}} error-img {{/errors.password}}"/>
+                                        <img id="eyeHideGray" src="{{{config.wwwroot}}}/theme/vxg_boost/style/assets/icons/eye-hide-icon-gray.svg" alt="Hide Gray"
+                                             class="img-fluid gray-icon {{#errors.password}} error-img {{/errors.password}}"/>
+                                    </div>
+                                    
+                                        {{#errors.password}}
+                                            <span class="error-message">{{.}}</span>
+                                        {{/errors.password}}
+                                  
+                                </div>
+                                <div class="col-12 form-group">
+                                    <input name="cpassword" type="password" id="cpassword" aria-label="required"
+                                           class="form-control {{#cpassword}}  {{^errors.cpassword}} active {{/errors.cpassword}} {{/cpassword}} {{#errors.cpassword}} active error-pass {{/errors.cpassword}}" {{#cpassword}} value="{{{cpassword}}}" {{/cpassword}}
+                                           placeholder="Re-enter Password"  />
+                                    <div class="common-icon-auth-left">
+                                        <img src="{{{config.wwwroot}}}/theme/vxg_boost/style/assets/icons/lock.svg" alt=""
+                                             class=" {{#errors.cpassword}} error-img {{/errors.cpassword}} img-fluid primary-icon cpassword-icon"/>
+                                        <img src="{{{config.wwwroot}}}/theme/vxg_boost/style/assets/icons/lock-icon-gray.svg" alt="" class=" {{#errors.cpassword}} error-img {{/errors.cpassword}} img-fluid gray-icon "/>
+                                    </div>
+                                    <div class="common-icon-auth-right togglePassword1">
+                                        <img id="ceyeShow" src="{{{config.wwwroot}}}/theme/vxg_boost/style/assets/icons/eye.svg" alt="Show" class="{{#errors.cpassword}} error-img {{/errors.cpassword}} d-none img-fluid primary-icon eye-icon show"/>
+                                        <img id="ceyeShowGray" src="{{{config.wwwroot}}}/theme/vxg_boost/style/assets/icons/eye-icon-gray.svg"alt="Show Gray" class="{{#errors.cpassword}} error-img {{/errors.cpassword}} d-none img-fluid gray-icon show"/>
+                                         <img id="ceyeHide" src="{{{config.wwwroot}}}/theme/vxg_boost/style/assets/icons/eye_off.svg" alt="Hide" class="{{#errors.cpassword}} error-img {{/errors.cpassword}} img-fluid primary-icon eye-icon"/>
+                                        <img id="ceyeHideGray" src="{{{config.wwwroot}}}/theme/vxg_boost/style/assets/icons/eye-hide-icon-gray.svg" alt="Hide Gray"
+                                             class="img-fluid gray-icon {{#errors.cpassword}} error-img {{/errors.cpassword}}"/>
+                                    </div>
+                                    {{#errors.cpassword}}
+                                                {{#errors.cpassword}}
+                                                    <span class="error-message">{{.}}</span>
+                                                {{/errors.cpassword}}
+                                            {{/errors.cpassword}}
+                                </div>
+                                <div class="col-12 form-group">
+                                    <ul class="list-inline mb-0">
+                                        <li>
+                                       
+                                        </li>
+                                        <li>
+                                            <div class="checkbox custom mb-0">
+                                                <label>
+                                                    <input type="checkbox" id="terms" aria-label="required">
+                                                   <span> By tapping here you agree to our </span><a
+                                                                                        href="{{{config.wwwroot}}}/local/pages/term-condition.php">Terms
+                                                    and Conditions</a> <span>&</span> <a href="{{{config.wwwroot}}}/local/pages/privacy-policy.php">Privacy Policy.</a>
+                                                </label>
+                                                   <span id="termsError" class="error-message"></span>
+                                            </div>
+                                        </li>
+                                    </ul>
+                                </div>
+                                <div class="form-group col-12">
+                                    <button type="submit" name="register" id="submitButton" class="auth-common-btn btn">Sign Up</button>
+                                </div>
+                                <div class="col-12">
+                                    <p class="mb-0">
+                                        <span>Already have an account?</span> <a href="{{{config.wwwroot}}}/login/index.php?type=user">Sign In</a>
+                                    </p>
+                                </div>
+
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+         </div>
+        </div>
+    </div>
+
+</div>
+
+</body>
+</html>
+{{#js}}
+require(['theme_boost/loader']);
+{{/js}}
